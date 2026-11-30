@@ -56,6 +56,9 @@ async def test_excluding_a_group_and_the_top_n(rep):
     ids = groups(rep, "interns")
     page = (await rep.get("/admin/report", params={"exclude": ids})).text
     assert "<b>bob</b>" not in page and "<b>ann</b>" in page and "<b>ghost</b>" in page   # a deleted user has no group to leave out
+    everybody = (await rep.get("/admin/report")).text
+    assert 'name="top"' in everybody and 'value=""' in everybody and "only the first" not in everybody      # empty = all users
+    assert "<b>ghost</b>" in (await rep.get("/admin/report", params={"top": "5000"})).text                     # more than there are: no error
     top = (await rep.get("/admin/report", params={"top": "1"})).text
     assert "<b>bob</b>" in top and "<b>ann</b>" not in top and "muted" in top
 
@@ -119,3 +122,12 @@ async def test_only_administrators(rep):
         await c.post("/login", data={"username": "carl", "password": GOOD})
         for path in ("/admin/report", "/admin/report/download?format=csv"):
             assert (await c.get(path, follow_redirects=False)).status_code in (303, 403)
+
+
+async def test_the_printers_page_keeps_the_last_print_and_the_last_scan_apart(rep):
+    from spoolsteward.admin.printers import _gateway_stats
+    add(rep, "ann", "mfp", 1, days_ago=5)
+    add(rep, "ann", "mfp", 0, days_ago=1, kind=JobKind.scan)       # a more recent scan must not become the last print
+    with rep.sm() as s:
+        e = _gateway_stats(s)["mfp"]
+    assert e["jobs"] == 1 and e["scans"] == 1 and e["last"] < e["last_scan"]

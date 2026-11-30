@@ -23,7 +23,6 @@ from spoolsteward.i18n import _
 
 router = APIRouter(prefix="/admin")
 COUNTED = (JobState.completed, JobState.accepted, JobState.held)
-MAX_TOP = 1000
 DEFAULT_DAYS = 30
 
 
@@ -167,15 +166,16 @@ def _params(start: str, end: str, top: str, request: Request) -> tuple[date, dat
         return None
     n = None
     if top.strip():
-        if not (top.strip().isascii() and top.strip().isdigit() and 1 <= int(top) <= MAX_TOP):
-            flash(request, _("The number of users must be between 1 and %(max)s", max=MAX_TOP), "err")
+        t = top.strip()
+        if not (t.isascii() and t.isdigit() and int(t[:9]) >= 1):  # more than there are users is fine: everybody is shown
+            flash(request, _("The number of users must be 1 or more"), "err")
             return None
-        n = int(top)
+        n = int(t[:9])
     return s, e, n
 
 
 @router.get("/report", response_class=HTMLResponse)
-async def report_page(request: Request, start: str = "", end: str = "", top: str = "20", detail: int = 0,
+async def report_page(request: Request, start: str = "", end: str = "", top: str = "", detail: int = 0,
                       period: str = "", exclude: list[int] = Query(default=[]), admin: User = Depends(current_admin)):
     def load(s: date | None, e: date | None, n: int | None):
         with request.app.state.sessionmaker() as db:
@@ -191,12 +191,12 @@ async def report_page(request: Request, start: str = "", end: str = "", top: str
     groups, data, archived = await run_in_threadpool(load, *(p or (None, None, None)))
     return render(request, "report.html", admin, groups=groups, data=data, archived=archived, exclude=exclude, detail=bool(detail),
                   f={"start": start or (p[0] if p else today - timedelta(days=DEFAULT_DAYS - 1)).isoformat(),
-                     "end": end or (p[1] if p else today).isoformat(), "top": top}, max_top=MAX_TOP,
+                     "end": end or (p[1] if p else today).isoformat(), "top": top},
                   periods=[(n, period_range(n, today) == (p[0], p[1]) if p else False) for n in PERIODS])
 
 
 @router.get("/report/download")
-async def report_download(request: Request, format: str = "csv", start: str = "", end: str = "", top: str = "20", detail: int = 0,
+async def report_download(request: Request, format: str = "csv", start: str = "", end: str = "", top: str = "", detail: int = 0,
                           exclude: list[int] = Query(default=[]), admin: User = Depends(current_admin)):
     p = _params(start, end, top, request)
     if p is None or format not in ("csv", "pdf"):

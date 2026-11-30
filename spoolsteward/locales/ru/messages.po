@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: spoolsteward VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-15 19:58+0100\n"
+"POT-Creation-Date: 2026-11-17 18:19+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ru\n"
@@ -113,40 +113,40 @@ msgstr "Нет доступных сканеров."
 msgid "%(name)s is already scanning: wait for it to finish."
 msgstr "%(name)s уже сканирует: дождитесь окончания."
 
-#: spoolsteward/admin/common.py:118 spoolsteward/i18n.py:165
+#: spoolsteward/admin/common.py:120 spoolsteward/i18n.py:165
 msgid "pending"
 msgstr "в ожидании"
 
-#: spoolsteward/admin/common.py:118 spoolsteward/i18n.py:165
+#: spoolsteward/admin/common.py:120 spoolsteward/i18n.py:165
 msgid "approved"
 msgstr "одобрено"
 
-#: spoolsteward/admin/common.py:118 spoolsteward/i18n.py:165
+#: spoolsteward/admin/common.py:120 spoolsteward/i18n.py:165
 msgid "rejected"
 msgstr "отклонено"
 
-#: spoolsteward/admin/common.py:118 spoolsteward/admin/templates/keys.html:27
+#: spoolsteward/admin/common.py:120 spoolsteward/admin/templates/keys.html:27
 #: spoolsteward/i18n.py:165
 msgid "expired"
 msgstr "истекло"
 
-#: spoolsteward/admin/common.py:117 spoolsteward/i18n.py:165
+#: spoolsteward/admin/common.py:119 spoolsteward/i18n.py:165
 msgid "canceled"
 msgstr "отменено"
 
-#: spoolsteward/admin/common.py:117 spoolsteward/i18n.py:166
+#: spoolsteward/admin/common.py:119 spoolsteward/i18n.py:166
 msgid "accepted"
 msgstr "принято"
 
-#: spoolsteward/admin/common.py:117 spoolsteward/i18n.py:166
+#: spoolsteward/admin/common.py:119 spoolsteward/i18n.py:166
 msgid "denied"
 msgstr "отклонено"
 
-#: spoolsteward/admin/common.py:117 spoolsteward/i18n.py:166
+#: spoolsteward/admin/common.py:119 spoolsteward/i18n.py:166
 msgid "completed"
 msgstr "завершено"
 
-#: spoolsteward/admin/common.py:117 spoolsteward/i18n.py:166
+#: spoolsteward/admin/common.py:119 spoolsteward/i18n.py:166
 msgid "failed"
 msgstr "ошибка"
 
@@ -154,18 +154,18 @@ msgstr "ошибка"
 msgid "held"
 msgstr "ожидает"
 
-#: spoolsteward/admin/common.py:119
+#: spoolsteward/admin/common.py:121
 #: spoolsteward/admin/templates/printers.html:29
 #: spoolsteward/admin/templates/user_edit.html:25 spoolsteward/i18n.py:167
 msgid "active"
 msgstr "активен"
 
-#: spoolsteward/admin/common.py:119 spoolsteward/admin/templates/keys.html:26
+#: spoolsteward/admin/common.py:121 spoolsteward/admin/templates/keys.html:26
 #: spoolsteward/i18n.py:167
 msgid "revoked"
 msgstr "отозван"
 
-#: spoolsteward/admin/common.py:119 spoolsteward/i18n.py:167
+#: spoolsteward/admin/common.py:121 spoolsteward/i18n.py:167
 msgid "ended"
 msgstr "завершено"
 
@@ -518,14 +518,14 @@ msgid "integrity OK (sha256 matches)"
 msgstr "целостность в порядке (sha256 совпадает)"
 
 #: spoolsteward/admin/audit_view.py:16 spoolsteward/admin/audit_view.py:20
-#: spoolsteward/admin/printers.py:519 spoolsteward/admin/printers.py:553
+#: spoolsteward/admin/printers.py:520 spoolsteward/admin/printers.py:554
 #: spoolsteward/admin/templates/print.html:36
 #: spoolsteward/policy/keepalive.py:174
 msgid "colour"
 msgstr "цветная"
 
 #: spoolsteward/admin/audit_view.py:16 spoolsteward/admin/audit_view.py:17
-#: spoolsteward/admin/printers.py:519 spoolsteward/admin/printers.py:553
+#: spoolsteward/admin/printers.py:520 spoolsteward/admin/printers.py:554
 #: spoolsteward/policy/keepalive.py:174
 msgid "black and white"
 msgstr "чёрно-белая"
@@ -717,7 +717,7 @@ msgstr "Резервное копирование не удалось: %(message
 msgid "Backup “%(name)s” deleted. The files already written in the folder stay where they are"
 msgstr "Резервная копия «%(name)s» удалена. Уже записанные в папке файлы остаются на месте"
 
-#: spoolsteward/admin/common.py:56 spoolsteward/admin/templates/report.html:15
+#: spoolsteward/admin/common.py:56 spoolsteward/admin/templates/report.html:13
 msgid "Today"
 msgstr "Сегодня"
 
@@ -725,36 +725,36 @@ msgstr "Сегодня"
 msgid "Yesterday"
 msgstr "Вчера"
 
-#: spoolsteward/admin/common.py:70 spoolsteward/admin/common.py:83
+#: spoolsteward/admin/common.py:71 spoolsteward/admin/common.py:85
 #, python-format
 msgid "today at %(time)s"
 msgstr "сегодня в %(time)s"
 
-#: spoolsteward/admin/common.py:72
+#: spoolsteward/admin/common.py:73
 #, python-format
 msgid "yesterday at %(time)s"
 msgstr "вчера в %(time)s"
 
-#: spoolsteward/admin/common.py:85
+#: spoolsteward/admin/common.py:87
 #, python-format
 msgid "tomorrow at %(time)s"
 msgstr "завтра в %(time)s"
 
-#: spoolsteward/admin/common.py:118
+#: spoolsteward/admin/common.py:120
 msgid "on hold"
 msgstr "приостановлено"
 
-#: spoolsteward/admin/common.py:119
+#: spoolsteward/admin/common.py:121
 #: spoolsteward/admin/templates/user_edit.html:25
 msgid "disabled"
 msgstr "отключён"
 
-#: spoolsteward/admin/common.py:252
+#: spoolsteward/admin/common.py:254
 #, python-format
 msgid "invalid limit %(value)s"
 msgstr "недопустимый лимит %(value)s"
 
-#: spoolsteward/admin/common.py:255
+#: spoolsteward/admin/common.py:257
 #, python-format
 msgid "limit too large (max %(max)s)"
 msgstr "лимит слишком велик (макс. %(max)s)"
@@ -1009,76 +1009,76 @@ msgstr "Сбои захвата бумаги"
 msgid "Ink used (total)"
 msgstr "Использовано чернил (всего)"
 
-#: spoolsteward/admin/printers.py:224 spoolsteward/admin/printers.py:334
+#: spoolsteward/admin/printers.py:225 spoolsteward/admin/printers.py:335
 #: spoolsteward/policy/keepalive.py:163
 msgid "CUPS does not answer"
 msgstr "CUPS не отвечает"
 
-#: spoolsteward/admin/printers.py:246
+#: spoolsteward/admin/printers.py:247
 #, python-format
 msgid "Test printer %(name)s created: it writes PDFs, it uses no paper"
 msgstr "Тестовый принтер %(name)s создан: он записывает PDF и не расходует бумагу"
 
-#: spoolsteward/admin/printers.py:246 spoolsteward/admin/printers.py:275
-#: spoolsteward/admin/printers.py:354 spoolsteward/admin/printers.py:358
+#: spoolsteward/admin/printers.py:247 spoolsteward/admin/printers.py:276
+#: spoolsteward/admin/printers.py:355 spoolsteward/admin/printers.py:359
 msgid "CUPS did not accept the request"
 msgstr "CUPS не принял запрос"
 
-#: spoolsteward/admin/printers.py:261 spoolsteward/admin/printers.py:309
-#: spoolsteward/admin/printers.py:337 spoolsteward/admin/printers.py:446
+#: spoolsteward/admin/printers.py:262 spoolsteward/admin/printers.py:310
+#: spoolsteward/admin/printers.py:338 spoolsteward/admin/printers.py:447
 #, python-format
 msgid "%(name)s: printer not found"
 msgstr "%(name)s: принтер не найден"
 
-#: spoolsteward/admin/printers.py:264
+#: spoolsteward/admin/printers.py:265
 #, python-format
 msgid "%(name)s answers: only virtual printers and printers that do not answer can be deleted from here"
 msgstr "%(name)s отвечает: отсюда можно удалять только виртуальные принтеры и те, что не отвечают"
 
-#: spoolsteward/admin/printers.py:275
+#: spoolsteward/admin/printers.py:276
 #, python-format
 msgid "%(name)s deleted"
 msgstr "%(name)s удалён"
 
-#: spoolsteward/admin/printers.py:294
+#: spoolsteward/admin/printers.py:295
 #, python-format
 msgid "The name %(name)s is forgotten"
 msgstr "Имя %(name)s забыто"
 
-#: spoolsteward/admin/printers.py:294
+#: spoolsteward/admin/printers.py:295
 #, python-format
 msgid "%(name)s was not in the list"
 msgstr "%(name)s нет в списке"
 
-#: spoolsteward/admin/printers.py:339
+#: spoolsteward/admin/printers.py:340
 msgid "That is already its name"
 msgstr "Это уже его имя"
 
-#: spoolsteward/admin/printers.py:341
+#: spoolsteward/admin/printers.py:342
 #, python-format
 msgid "A queue called %(name)s already exists"
 msgstr "Очередь с именем %(name)s уже существует"
 
-#: spoolsteward/admin/printers.py:343
+#: spoolsteward/admin/printers.py:344
 #, python-format
 msgid "%(name)s has jobs waiting: rename it when the queue is empty"
 msgstr "В %(name)s есть задания в ожидании: переименуйте очередь, когда она опустеет"
 
-#: spoolsteward/admin/printers.py:346
+#: spoolsteward/admin/printers.py:347
 #, python-format
 msgid "%(name)s can not be renamed: its driver is not known to the gateway"
 msgstr "%(name)s нельзя переименовать: шлюзу неизвестен его драйвер"
 
-#: spoolsteward/admin/printers.py:384
+#: spoolsteward/admin/printers.py:385
 msgid "Queue names use letters, digits and . _ @ + - only (max 127)"
 msgstr "В именах очередей допустимы только буквы, цифры и . _ @ + - (не более 127)"
 
-#: spoolsteward/admin/printers.py:397
+#: spoolsteward/admin/printers.py:398
 #, python-format
 msgid "%(old)s is now called %(new)s. Computers and phones set up by hand with the old address must be set up again."
 msgstr "%(old)s теперь называется %(new)s. Компьютеры и телефоны, настроенные вручную со старым адресом, нужно настроить заново."
 
-#: spoolsteward/admin/printers.py:406
+#: spoolsteward/admin/printers.py:407
 #, python-format
 msgid "%(n)s new printer added"
 msgid_plural "%(n)s new printers added"
@@ -1086,198 +1086,197 @@ msgstr[0] "Добавлен %(n)s новый принтер"
 msgstr[1] "Добавлено %(n)s новых принтера"
 msgstr[2] "Добавлено %(n)s новых принтеров"
 
-#: spoolsteward/admin/printers.py:410
+#: spoolsteward/admin/printers.py:411
 msgid "No new printer found"
 msgstr "Новых принтеров не найдено"
 
-#: spoolsteward/admin/printers.py:416
+#: spoolsteward/admin/printers.py:417
 #, python-format
 msgid "USB printer %(model)s found, but CUPS has no driver for it: it can not be added"
 msgstr "USB-принтер %(model)s найден, но в CUPS нет драйвера для него: добавить его нельзя"
 
-#: spoolsteward/admin/printers.py:417
+#: spoolsteward/admin/printers.py:418
 #, python-format
 msgid "CUPS did not accept the new printer %(model)s"
 msgstr "CUPS не принял новый принтер %(model)s"
 
-#: spoolsteward/admin/printers.py:443
+#: spoolsteward/admin/printers.py:444
 #, python-format
 msgid "%(name)s is a virtual printer: maintenance is only for physical ones"
 msgstr "%(name)s — виртуальный принтер: обслуживание нужно только физическим"
 
-#: spoolsteward/admin/printers.py:470 spoolsteward/admin/printers.py:546
+#: spoolsteward/admin/printers.py:471 spoolsteward/admin/printers.py:547
 #, python-format
 msgid "%(name)s does not print in colour"
 msgstr "%(name)s не печатает в цвете"
 
-#: spoolsteward/admin/printers.py:479
+#: spoolsteward/admin/printers.py:480
 #, python-format
 msgid "%(name)s: periodic print %(every)s, %(mode)s. The settings are saved; turn it on or off with the switch"
 msgstr "%(name)s: периодическая печать %(every)s, %(mode)s. Настройки сохранены; включается и выключается переключателем"
 
-#: spoolsteward/admin/printers.py:480
+#: spoolsteward/admin/printers.py:481
 #: spoolsteward/admin/templates/printers.html:172
 msgid "in colour"
 msgstr "в цвете"
 
-#: spoolsteward/admin/printers.py:480
+#: spoolsteward/admin/printers.py:481
 #: spoolsteward/admin/templates/printers.html:172
 msgid "in black and white"
 msgstr "в чёрно-белом режиме"
 
-#: spoolsteward/admin/printers.py:499
+#: spoolsteward/admin/printers.py:500
 #, python-format
 msgid "%(name)s: periodic print turned on (%(every)s)"
 msgstr "%(name)s: периодическая печать включена (%(every)s)"
 
-#: spoolsteward/admin/printers.py:499
+#: spoolsteward/admin/printers.py:500
 #, python-format
 msgid "%(name)s: periodic print turned off"
 msgstr "%(name)s: периодическая печать выключена"
 
-#: spoolsteward/admin/printers.py:509
+#: spoolsteward/admin/printers.py:510
 #: spoolsteward/admin/templates/print.html:40
 #: spoolsteward/admin/templates/printers.html:156
 #: spoolsteward/admin/templates/printers.html:221
 msgid "Not answering"
 msgstr "Не отвечает"
 
-#: spoolsteward/admin/printers.py:509
+#: spoolsteward/admin/printers.py:510
 #: spoolsteward/admin/templates/printers.html:153
 #, fuzzy, python-format
 msgid "%(n)s in queue"
 msgstr "в очереди: %(n)s"
 
-#: spoolsteward/admin/printers.py:510
+#: spoolsteward/admin/printers.py:511
 #: spoolsteward/admin/templates/printers.html:158
 msgid "not accepting jobs"
 msgstr "не принимает задания"
 
-#: spoolsteward/admin/printers.py:511
+#: spoolsteward/admin/printers.py:512
 #, python-format
 msgid "%(jobs)s jobs, %(pages)s pages, last %(when)s"
 msgstr "заданий: %(jobs)s, страниц: %(pages)s, последнее: %(when)s"
 
-#: spoolsteward/admin/printers.py:514
+#: spoolsteward/admin/printers.py:515
 #: spoolsteward/admin/templates/printers.html:200
 msgid "scans"
 msgstr "сканирования"
 
-#: spoolsteward/admin/printers.py:514
+#: spoolsteward/admin/printers.py:515
 #, python-format
 msgid "%(n)s, last %(when)s"
 msgstr "%(n)s, последнее: %(when)s"
 
-#: spoolsteward/admin/printers.py:515
+#: spoolsteward/admin/printers.py:516
 #: spoolsteward/admin/templates/printers.html:206
 #, python-format
 msgid "%(n)s pages/min"
 msgstr "%(n)s стр./мин"
 
-#: spoolsteward/admin/printers.py:515
+#: spoolsteward/admin/printers.py:516
 #: spoolsteward/admin/templates/printers.html:206
 #, python-format
 msgid "colour %(n)s"
 msgstr "цвет %(n)s"
 
-#: spoolsteward/admin/printers.py:518
+#: spoolsteward/admin/printers.py:519
 #, python-format
 msgid "Test print · %(title)s"
 msgstr "Пробная печать · %(title)s"
 
-#: spoolsteward/admin/printers.py:519
+#: spoolsteward/admin/printers.py:520
 #, python-format
 msgid "queue %(name)s · %(when)s · %(mode)s"
 msgstr "очередь %(name)s · %(when)s · %(mode)s"
 
-#: spoolsteward/admin/printers.py:520
+#: spoolsteward/admin/printers.py:521
 msgid "Ink left"
 msgstr "Остаток чернил"
 
-#: spoolsteward/admin/printers.py:521 spoolsteward/admin/printers.py:527
+#: spoolsteward/admin/printers.py:522 spoolsteward/admin/printers.py:528
 #: spoolsteward/admin/templates/jobs.html:21
 #: spoolsteward/admin/templates/user_edit.html:24
 #: spoolsteward/admin/templates/users.html:11
-#: spoolsteward/admin/templates/users.html:20
 msgid "State"
 msgstr "Состояние"
 
-#: spoolsteward/admin/printers.py:521
+#: spoolsteward/admin/printers.py:522
 msgid "Printer counters"
 msgstr "Счётчики принтера"
 
-#: spoolsteward/admin/printers.py:522
+#: spoolsteward/admin/printers.py:523
 msgid "From the gateway"
 msgstr "По данным шлюза"
 
-#: spoolsteward/admin/printers.py:523
+#: spoolsteward/admin/printers.py:524
 #: spoolsteward/admin/templates/actions.html:24
 #: spoolsteward/admin/templates/archive_view.html:22
 #: spoolsteward/admin/templates/printers.html:198
 msgid "Details"
 msgstr "Подробности"
 
-#: spoolsteward/admin/printers.py:523
+#: spoolsteward/admin/printers.py:524
 #: spoolsteward/admin/templates/printers.html:203
 msgid "Serial number"
 msgstr "Серийный номер"
 
-#: spoolsteward/admin/printers.py:523
+#: spoolsteward/admin/printers.py:524
 #: spoolsteward/admin/templates/printers.html:205
 msgid "Model"
 msgstr "Модель"
 
-#: spoolsteward/admin/printers.py:524
+#: spoolsteward/admin/printers.py:525
 #: spoolsteward/admin/templates/printers.html:206
 msgid "Speed"
 msgstr "Скорость"
 
-#: spoolsteward/admin/printers.py:524
+#: spoolsteward/admin/printers.py:525
 #: spoolsteward/admin/templates/printers.html:207
 msgid "Paper ready"
 msgstr "Бумага в лотке"
 
-#: spoolsteward/admin/printers.py:525
+#: spoolsteward/admin/printers.py:526
 #: spoolsteward/admin/templates/printers.html:208
 msgid "Location"
 msgstr "Расположение"
 
-#: spoolsteward/admin/printers.py:525
+#: spoolsteward/admin/printers.py:526
 #: spoolsteward/admin/templates/printers.html:209
 msgid "Connection"
 msgstr "Подключение"
 
-#: spoolsteward/admin/printers.py:526
+#: spoolsteward/admin/printers.py:527
 #: spoolsteward/admin/templates/printers.html:210
 msgid "Alerts"
 msgstr "Предупреждения"
 
-#: spoolsteward/admin/printers.py:527
+#: spoolsteward/admin/printers.py:528
 #: spoolsteward/admin/templates/printers.html:211
 #: spoolsteward/admin/templates/scan.html:15
 msgid "Scanner"
 msgstr "Сканер"
 
-#: spoolsteward/admin/printers.py:527
+#: spoolsteward/admin/printers.py:528
 #: spoolsteward/admin/templates/printers.html:211
 #: spoolsteward/admin/templates/scan.html:79
 msgid "Feeder"
 msgstr "Автоподатчик"
 
-#: spoolsteward/admin/printers.py:528
+#: spoolsteward/admin/printers.py:529
 msgid "Resolutions"
 msgstr "Разрешения"
 
-#: spoolsteward/admin/printers.py:529
+#: spoolsteward/admin/printers.py:530
 msgid "Formats"
 msgstr "Форматы"
 
-#: spoolsteward/admin/printers.py:543
+#: spoolsteward/admin/printers.py:544
 #, python-format
 msgid "%(name)s does not answer (off or unplugged?): nothing to print"
 msgstr "%(name)s не отвечает (выключен или отключён?): печатать нечего"
 
-#: spoolsteward/admin/printers.py:553
+#: spoolsteward/admin/printers.py:554
 #, python-format
 msgid "Test print sent to %(name)s (%(mode)s)"
 msgstr "Пробная печать отправлена на %(name)s (%(mode)s)"
@@ -1377,18 +1376,17 @@ msgstr "%(user)s теперь может войти"
 msgid "Registration of %(user)s rejected: the account was deleted"
 msgstr "Регистрация %(user)s отклонена: учётная запись удалена"
 
-#: spoolsteward/admin/reports.py:163
+#: spoolsteward/admin/reports.py:162
 msgid "The dates must look like 2026-10-31"
 msgstr "Даты должны выглядеть так: 2026-10-31"
 
-#: spoolsteward/admin/reports.py:166
+#: spoolsteward/admin/reports.py:165
 msgid "The end of the period is before its start"
 msgstr "Конец периода раньше его начала"
 
 #: spoolsteward/admin/reports.py:171
-#, python-format
-msgid "The number of users must be between 1 and %(max)s"
-msgstr "Число пользователей должно быть от 1 до %(max)s"
+msgid "The number of users must be 1 or more"
+msgstr "Число пользователей должно быть не меньше 1"
 
 #: spoolsteward/admin/requests.py:46
 msgid "choose the last day the permission is valid"
@@ -1562,7 +1560,7 @@ msgstr "Когда"
 #: spoolsteward/admin/templates/jobs.html:19
 #: spoolsteward/admin/templates/login.html:8
 #: spoolsteward/admin/templates/register.html:13
-#: spoolsteward/admin/templates/report.html:49
+#: spoolsteward/admin/templates/report.html:40
 #: spoolsteward/admin/templates/requests.html:62
 #: spoolsteward/admin/templates/user_new.html:14
 #: spoolsteward/admin/templates/users.html:11
@@ -2480,7 +2478,7 @@ msgstr "Лимит страниц"
 #: spoolsteward/admin/templates/group_edit.html:19
 #: spoolsteward/admin/templates/groups.html:10
 #: spoolsteward/admin/templates/groups.html:17
-#: spoolsteward/admin/templates/report.html:13
+#: spoolsteward/admin/templates/report.html:11
 #: spoolsteward/admin/templates/user_edit.html:35
 msgid "Period"
 msgstr "Период"
@@ -2520,11 +2518,10 @@ msgstr "Удалить %(name)s"
 
 #: spoolsteward/admin/templates/groups.html:10
 #: spoolsteward/admin/templates/register.html:17
-#: spoolsteward/admin/templates/report.html:49
+#: spoolsteward/admin/templates/report.html:40
 #: spoolsteward/admin/templates/user_edit.html:18
 #: spoolsteward/admin/templates/user_new.html:16
 #: spoolsteward/admin/templates/users.html:11
-#: spoolsteward/admin/templates/users.html:16
 msgid "Group"
 msgstr "Группа"
 
@@ -2536,8 +2533,9 @@ msgstr "Участники"
 #: spoolsteward/admin/templates/groups.html:10
 #: spoolsteward/admin/templates/groups.html:15
 #: spoolsteward/admin/templates/me.html:21
+#: spoolsteward/admin/templates/report.html:40
 #: spoolsteward/admin/templates/users.html:11
-#: spoolsteward/admin/templates/users.html:17
+#: spoolsteward/admin/templates/users.html:18
 msgid "Prints"
 msgstr "Печати"
 
@@ -2545,10 +2543,10 @@ msgstr "Печати"
 #: spoolsteward/admin/templates/groups.html:16
 #: spoolsteward/admin/templates/me.html:21
 #: spoolsteward/admin/templates/print.html:63
-#: spoolsteward/admin/templates/report.html:49
+#: spoolsteward/admin/templates/report.html:40
 #: spoolsteward/admin/templates/request_quota.html:16
 #: spoolsteward/admin/templates/users.html:11
-#: spoolsteward/admin/templates/users.html:18
+#: spoolsteward/admin/templates/users.html:19
 msgid "Pages"
 msgstr "Страницы"
 
@@ -2569,6 +2567,10 @@ msgstr "Без ограничения"
 #: spoolsteward/admin/templates/groups.html:22
 msgid "No groups."
 msgstr "Групп нет."
+
+#: spoolsteward/admin/templates/jobs.html:9
+msgid "Refresh every"
+msgstr "Обновлять каждые"
 
 #: spoolsteward/admin/templates/jobs.html:10
 msgid "Refresh interval"
@@ -2621,7 +2623,6 @@ msgstr "— %(user)s"
 
 #: spoolsteward/admin/templates/keys.html:13
 #: spoolsteward/admin/templates/users.html:11
-#: spoolsteward/admin/templates/users.html:19
 msgid "Keys"
 msgstr "Ключи"
 
@@ -2860,12 +2861,6 @@ msgstr "нет группы"
 #: spoolsteward/admin/templates/settings.html:7
 msgid "local account"
 msgstr "локальная учётная запись"
-
-#: spoolsteward/admin/templates/me.html:13
-#: spoolsteward/admin/templates/settings.html:7
-#, python-format
-msgid "RADIUS (%(provider)s)"
-msgstr "RADIUS (%(provider)s)"
 
 #: spoolsteward/admin/templates/me.html:18
 #: spoolsteward/admin/templates/requests.html:67
@@ -3137,6 +3132,10 @@ msgstr "Печатать можно %(window)s."
 #: spoolsteward/admin/templates/print.html:9
 msgid "Your account is not allowed to use any of the printers. <a href=\"/me\">Account</a> shows what you may print on."
 msgstr "Вашей учётной записи не разрешено использовать ни один принтер. В разделе <a href=\"/me\">«Учётная запись»</a> видно, на каких можно печатать."
+
+#: spoolsteward/admin/templates/print.html:11
+msgid "No printer is answering. Check them in <a href=\"/admin/printers\">Printers</a>."
+msgstr "Ни один принтер не отвечает. Проверьте раздел <a href=\"/admin/printers\">Принтеры</a>."
 
 #: spoolsteward/admin/templates/print.html:11
 msgid "No printer is answering. Tell an administrator."
@@ -3610,6 +3609,7 @@ msgid "Through the gateway"
 msgstr "Через шлюз"
 
 #: spoolsteward/admin/templates/printers.html:188
+#: spoolsteward/admin/templates/report.html:36
 #, python-format
 msgid "%(n)s print"
 msgid_plural "%(n)s prints"
@@ -3810,79 +3810,71 @@ msgstr "RADIUS настроен: кто-то может занять имя ко
 msgid "Open registration"
 msgstr "Открыть регистрацию"
 
-#: spoolsteward/admin/templates/report.html:9
-msgid "It counts the prints that used paper (completed, waiting or running); scans are not included. Prints that were already moved to the compressed archive are not in the report."
-msgstr "Учитываются печати, использовавшие бумагу (завершённые, ожидающие или выполняющиеся); сканирования не входят. Печати, уже перенесённые в сжатый архив, в отчёт не попадают."
-
-#: spoolsteward/admin/templates/report.html:15
+#: spoolsteward/admin/templates/report.html:13
 msgid "Last 7 days"
 msgstr "Последние 7 дней"
 
-#: spoolsteward/admin/templates/report.html:15
+#: spoolsteward/admin/templates/report.html:13
 msgid "This month"
 msgstr "Этот месяц"
 
-#: spoolsteward/admin/templates/report.html:15
+#: spoolsteward/admin/templates/report.html:13
 msgid "Last month"
 msgstr "Прошлый месяц"
 
-#: spoolsteward/admin/templates/report.html:15
+#: spoolsteward/admin/templates/report.html:13
 msgid "Last 30 days"
 msgstr "Последние 30 дней"
 
-#: spoolsteward/admin/templates/report.html:15
+#: spoolsteward/admin/templates/report.html:13
 msgid "This year"
 msgstr "Этот год"
 
-#: spoolsteward/admin/templates/report.html:19
+#: spoolsteward/admin/templates/report.html:16
 msgid "From"
 msgstr "С"
 
-#: spoolsteward/admin/templates/report.html:20
+#: spoolsteward/admin/templates/report.html:17
 msgid "To (included)"
 msgstr "По (включительно)"
 
-#: spoolsteward/admin/templates/report.html:22
-msgid "Dates are written year-month-day, for example 2026-10-31."
-msgstr "Даты пишутся в виде год-месяц-день, например 2026-10-31."
-
-#: spoolsteward/admin/templates/report.html:25
+#: spoolsteward/admin/templates/report.html:20
 msgid "Show the first … users"
 msgstr "Показать первых … пользователей"
 
-#: spoolsteward/admin/templates/report.html:25
+#: spoolsteward/admin/templates/report.html:21
 msgid "all"
 msgstr "все"
 
-#: spoolsteward/admin/templates/report.html:27
-msgid "Detailed report: also how many prints each user made on each printer"
-msgstr "Подробный отчёт: также сколько печатей сделал каждый пользователь на каждом принтере"
-
-#: spoolsteward/admin/templates/report.html:30
+#: spoolsteward/admin/templates/report.html:22
 msgid "Leave out these groups"
 msgstr "Исключить эти группы"
 
-#: spoolsteward/admin/templates/report.html:35
+#: spoolsteward/admin/templates/report.html:24
+msgid "Detailed report: also how many prints each user made on each printer"
+msgstr "Подробный отчёт: также сколько печатей сделал каждый пользователь на каждом принтере"
+
+#: spoolsteward/admin/templates/report.html:27
 msgid "Show"
 msgstr "Показать"
 
-#: spoolsteward/admin/templates/report.html:36
+#: spoolsteward/admin/templates/report.html:28
 msgid "Download CSV"
 msgstr "Скачать CSV"
 
-#: spoolsteward/admin/templates/report.html:37
+#: spoolsteward/admin/templates/report.html:29
 msgid "Download PDF"
 msgstr "Скачать PDF"
 
-#: spoolsteward/admin/templates/report.html:39
+#: spoolsteward/admin/templates/report.html:31
 msgid "The PDF is in English and can only show Western letters (other characters appear as ?): the CSV has every name as it is."
 msgstr "PDF на английском и может показывать только западные буквы (остальные символы выглядят как ?): в CSV каждое имя как есть."
 
-#: spoolsteward/admin/templates/report.html:44
+#: spoolsteward/admin/templates/report.html:35
 msgid "The period reaches back before the oldest row of the active audit: older prints are in the archive and are not counted here."
 msgstr "Период начинается раньше самой старой записи активного аудита: более старые печати находятся в архиве и здесь не учитываются."
 
-#: spoolsteward/admin/templates/report.html:45
+#: spoolsteward/admin/templates/report.html:36
 #, python-format
 msgid "%(n)s user"
 msgid_plural "%(n)s users"
@@ -3890,27 +3882,17 @@ msgstr[0] "%(n)s пользователь"
 msgstr[1] "%(n)s пользователя"
 msgstr[2] "%(n)s пользователей"
 
-#: spoolsteward/admin/templates/report.html:45
-#, python-format
-msgid "%(jobs)s jobs"
-msgstr "заданий: %(jobs)s"
-
-#: spoolsteward/admin/templates/report.html:45
+#: spoolsteward/admin/templates/report.html:36
 #, python-format
 msgid "%(pages)s pages"
 msgstr "страниц: %(pages)s"
 
-#: spoolsteward/admin/templates/report.html:46
+#: spoolsteward/admin/templates/report.html:37
 #, python-format
 msgid "only the first %(top)s are listed"
 msgstr "показаны только первые %(top)s"
 
-#: spoolsteward/admin/templates/report.html:49
-#: spoolsteward/admin/templates/request_quota.html:16
-msgid "Jobs"
-msgstr "Задания"
-
-#: spoolsteward/admin/templates/report.html:55
+#: spoolsteward/admin/templates/report.html:46
 msgid "No prints in this period."
 msgstr "В этом периоде печатей нет."
 
@@ -3990,6 +3972,10 @@ msgstr "Одновременно может быть не более %(n)s от�
 #, python-format
 msgid "%(what)s — used %(used)s of %(total)s, <b>%(period)s</b> limit (resets on %(date)s)"
 msgstr "%(what)s — использовано %(used)s из %(total)s, лимит: <b>%(period)s</b> (сбросится %(date)s)"
+
+#: spoolsteward/admin/templates/request_quota.html:16
+msgid "Jobs"
+msgstr "Задания"
 
 #: spoolsteward/admin/templates/request_quota.html:18
 msgid "How many more"
@@ -4153,6 +4139,10 @@ msgstr "Удалить все завершённые и отозванные в�
 #: spoolsteward/admin/templates/requests.html:139
 msgid "Delete ended grants"
 msgstr "Удалить завершённые выделения"
+
+#: spoolsteward/admin/templates/scan.html:7
+msgid "No scanner is answering. Check them in <a href=\"/admin/printers\">Printers</a>."
+msgstr "Ни один сканер не отвечает. Проверьте раздел <a href=\"/admin/printers\">Принтеры</a>."
 
 #: spoolsteward/admin/templates/scan.html:7
 msgid "No scanner is answering."
@@ -4992,7 +4982,7 @@ msgstr "ожидает одобрения"
 msgid "password not set"
 msgstr "пароль не задан"
 
-#: spoolsteward/admin/templates/users.html:19
+#: spoolsteward/admin/templates/users.html:20
 #, python-format
 msgid "%(n)s active"
 msgid_plural "%(n)s active"
@@ -5000,7 +4990,7 @@ msgstr[0] "%(n)s активен"
 msgstr[1] "%(n)s активных"
 msgstr[2] "%(n)s активных"
 
-#: spoolsteward/admin/templates/users.html:23
+#: spoolsteward/admin/templates/users.html:25
 msgid "No users."
 msgstr "Пользователей нет."
 

@@ -19,9 +19,9 @@
     <button>{{ _("End maintenance") }}</button></form>
   {% else %}
   <p>{{ _("Printing and scanning are on.") }}</p>
-  <form method="post" action="/admin/maintenance" data-confirm="{{ _t('Only admins can print and scan. Printers are no longer announced on the network.') }}" data-confirm-title="{{ _t('Start maintenance?') }}" data-confirm-ok="{{ _t('Start maintenance') }}" data-confirm-danger data-confirm-check="{{ _t('Tell all users in their notices (administrators too)') }}" data-confirm-check-name="notify" data-confirm-check-on>
+  <form method="post" action="/admin/maintenance" data-confirm="{{ _t('Only admins can print and scan. Printers are no longer announced on the network.') }}" data-confirm-title="{{ _t('Start maintenance?') }}" data-confirm-ok="{{ _t('Start maintenance') }}" data-confirm-check="{{ _t('Tell all users in their notices (administrators too)') }}" data-confirm-check-name="notify" data-confirm-check-on>
     <input type="hidden" name="csrf_token" value="{{ csrf }}"><input type="hidden" name="next" value="/admin/system#maintenance"><input type="hidden" name="on" value="1">
-    <button class="danger">{{ _("Start maintenance") }}</button></form>
+    <button class="sec">{{ _("Start maintenance") }}</button></form>
   {% endif %}
 </section>
 
@@ -137,7 +137,7 @@
     </li>
     {% endfor %}
   </ul>
-  {% else %}{{ empty(_("No backup. If the disk fails, users, keys, quotas and the log are lost."), "s-failed") }}{% endif %}
+  {% else %}{{ empty(_("No backup. If the disk fails, users, keys, quotas and the log are lost.")) }}{% endif %}
 </section>
 </div>
 </div>

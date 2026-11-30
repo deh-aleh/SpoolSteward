@@ -43,6 +43,7 @@ p { margin:0 0 12px }
 /* the small sheet of an empty page (design 4.1): the same cut and flap, no thickness */
 .sheet.mini { --cut:12px; display:inline-block; flex:none; width:30px; height:40px; padding:0; margin:0 14px 0 0 }
 .sheet.mini::before { display:none }
+.sheet.mini::after { background:linear-gradient(to bottom left, var(--brand) 50%, transparent 50%) left bottom / var(--cut) var(--cut) no-repeat, var(--edge) }  /* --card would vanish on the dark background */
 .emptyline { display:flex; align-items:center; margin:16px 0 }
 
 /* ---- layout: a sidebar, then the page ---- */
@@ -62,6 +63,7 @@ a.navitem.on { color:var(--key-fg); font-weight:600; border-radius:0 }
 a.navitem.on:hover { background:none }
 a.navitem.on::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(to bottom left, var(--brand) 50%, transparent 50%) left bottom / var(--cut) var(--cut) no-repeat, var(--key);
   clip-path:polygon(0 0, 100% 0, 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut))); forced-color-adjust:none }
+a.navitem.more { display:none }  /* "More" exists only in the phone's bottom bar */
 a.navitem .lbl { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
 .count { min-width:20px; height:20px; padding:0 6px; border-radius:99px; background:var(--brand-strong); color:#fff; font:600 12px/20px system-ui,sans-serif; text-align:center }
 .sidefoot { margin-top:auto; padding-top:12px; border-top:1px solid var(--line); display:flex; align-items:center; gap:8px }
@@ -288,7 +290,7 @@ details.newform > form { max-width:640px; margin-top:16px; padding-top:4px; bord
 /* ---- quantities (design 6.8): one tick per unit ---- */
 .ticks { display:inline-flex; flex-wrap:wrap; vertical-align:middle }
 .ticks { gap:3px }
-.ticks i { display:block; width:7px; height:16px; border:1px solid var(--control); border-radius:1px } .ticks i.used { background:var(--control) }
+.ticks i { display:block; width:7px; height:16px; border:1px solid var(--control); border-radius:1px } .ticks i.used { background:var(--fg); border-color:var(--fg) }
 .ticks.out i { border-color:var(--err); background:var(--err) }
 .quota { display:grid; grid-template-columns:90px 200px 1fr; gap:6px 16px; align-items:center; margin:0 0 6px }
 .quota .left { font-size:15px } .quota .left b { font:600 20px/1 var(--head); color:var(--fg) } .quota .left.out { color:var(--err) } .quota .left.out b { color:var(--err) }

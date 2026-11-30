@@ -10,7 +10,7 @@
     {% if can_request_group %}<a class="btn sec" href="/me/request/group">{{ _("Ask to change group") }}</a>{% endif %}
   </div>
 </div>
-<p class="pinfo">{{ me.username }}, {{ _("group %(group)s", group=group.name) if group else _('no group') }}, {{ _('local account') if me.provider == 'local' else _('RADIUS (%(provider)s)', provider=me.provider) }}</p>
+<p class="pinfo">{{ me.username }}, {{ _("group %(group)s", group=group.name) if group else _('no group') }}, {{ _('local account') if me.provider == 'local' else me.provider|upper }}</p>
 
 <div class="cols">
 <div class="col-main">

@@ -126,7 +126,7 @@ async def test_csv_uses_the_device_name_and_carries_the_print_specs(admin):
 
 async def test_auto_refresh_defaults_to_30_seconds_and_is_set_in_the_settings(admin):
     page = (await admin.get("/admin/jobs")).text
-    assert 'data-ar-secs="30"' in page and 'data-ar-on="1"' in page and "Refresh every 30 s" in page
+    assert 'data-ar-secs="30"' in page and 'data-ar-on="1"' in page and "Refresh every" in page and "Refresh every 30 s" not in page
     assert 'name="seconds" value="15"' in page and 'name="seconds" value="60"' in page      # the interval is chosen next to the switch
     assert 'name="seconds"' not in (await admin.get("/me/settings")).text
     tok = await csrf_of_page(admin, "/me/settings")

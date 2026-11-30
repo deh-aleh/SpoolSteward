@@ -4,7 +4,7 @@
 .ss-item { margin: 6px 0; }
 .ss-copy.ss-copy { font-size: 13px; }
 /* account */
-.perms { margin-top:4px; grid-template-columns:140px 1fr; gap:8px 24px } .perms dt { color:var(--fg); font-weight:600 }
+.perms { margin-top:4px; grid-template-columns:140px 1fr; gap:8px 24px } .perms dt { color:var(--fg); font-weight:600; margin-top:0 }  /* the phone's ".kv dt" margin would drop the label below its value */
 /* devices */
 .ky-revoke { margin-top:12px } .ky-intro { margin:0 0 12px }
 .menuform { padding:8px 10px; display:flex; flex-direction:column; gap:6px } .menuform select { width:100% }
@@ -30,6 +30,14 @@ a.urow:hover { background:color-mix(in srgb, var(--card) 94%, var(--fg)) }
   a.urow > span[data-l] { grid-column:1; font-size:13px } a.urow > span[data-l]::before { content:attr(data-l) ": "; color:var(--muted) }
   a.urow > span[data-l]:empty { display:none } .uname { grid-column:1; grid-row:1 } .uarrow { grid-column:2; grid-row:1 }
 }
+/* phone and tablet: name, state and arrow on one line, the group under it, then ONE line with the usage; the rest is in the edit page */
+@media (max-width:1000px) {
+  .urows.ulist a.urow { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 14px }
+  .ulist .uname { order:1 } .ulist .ustate { order:2; font-size:13px } .ulist .uarrow { order:3; margin-left:auto }
+  .ulist .uname .l2, .ulist .ukeys { display:none }
+  .ulist .ugroup { order:4; flex-basis:100%; font-size:13px; color:var(--muted) }
+  .ulist .ucons { order:5; font-size:13px }
+}
 .gr-note { margin:0 0 12px }
 /* requests of a user */
 .rq-opt { display: block; margin: 6px 0; }
@@ -40,9 +48,10 @@ form[action="/admin/report"] > button[hidden] { display: none; }  /* the invisib
 .rp-date { width: 130px; min-width: 0; }
 .rp-presets { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
 .rp-presets button.on { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); font-weight: 600; }
-.rp-hint { margin: 2px 0 6px; }
-.rp-set { border: 1px solid var(--line); border-radius: 6px; margin: 8px 0; padding: 8px 14px 4px; }
-.rp-excl { margin-right: 14px; white-space: nowrap; }
+.rp-form { margin-top: 20px; }
+.rp-presets { margin-bottom: 0; }
+.frow.nolabel > .fctl { grid-column: 2; }
+@media (max-width: 700px) { .frow.nolabel > .fctl { grid-column: 1; } }
 /* notices */
 .nlist { background:none } .nrow { display:grid; grid-template-columns:150px minmax(0,1fr) auto; gap:4px 16px; align-items:start; padding:12px 14px; background:var(--card); border-bottom:1px solid var(--line) }
 .nrow.done { color:var(--muted) } .ntime { color:var(--muted); font-size:13px } .ntime small { display:block }

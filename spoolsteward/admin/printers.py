@@ -137,13 +137,14 @@ def _gateway_stats(db: Session) -> dict:
                       .group_by(JobLog.printer, JobLog.kind)).all()
     out: dict = {}
     for printer, kind, n, pages, last in rows:
-        e = out.setdefault(printer, {"jobs": 0, "pages": 0, "scans": 0, "last": None})
+        e = out.setdefault(printer, {"jobs": 0, "pages": 0, "scans": 0, "last": None, "last_scan": None})
         if kind is JobKind.scan:
             e["scans"] += n
+            e["last_scan"] = max(filter(None, (e["last_scan"], last)), default=None)
         else:
             e["jobs"] += n
             e["pages"] += int(pages)
-        e["last"] = max(filter(None, (e["last"], last)), default=None)
+            e["last"] = max(filter(None, (e["last"], last)), default=None)  # "last" is the last print; scans have their own
     return out
 
 
@@ -190,10 +191,10 @@ async def gather(app, db_stats) -> list[dict]:
         if g["base"] and legacy is not None:
             scans.append(legacy)
             legacy = None
-        scan_stats = {"scans": sum(x["scans"] for x in scans), "last": max(filter(None, (x["last"] for x in scans)), default=None)} \
+        scan_stats = {"scans": sum(x["scans"] for x in scans), "last": max(filter(None, (x["last_scan"] for x in scans)), default=None)} \
             if scans else None
         out.append({**g, "title": (g["device"].get("config", {}).get("model") if g.get("device") else "") or first["model"] or first["name"],
-                    "stats": {q["name"]: stats.get(q["name"], {"jobs": 0, "pages": 0, "scans": 0, "last": None}) for q in g["queues"]},
+                    "stats": {q["name"]: stats.get(q["name"], {"jobs": 0, "pages": 0, "scans": 0, "last": None, "last_scan": None}) for q in g["queues"]},
                     "scan_stats": scan_stats})
     out.sort(key=lambda d: (d["virtual"], min((seen.get(ordering.key(q["name"])) or _FAR for q in d["queues"]), default=_FAR),
                             d["queues"][0]["name"].lower()))  # physical first, then oldest connection (see policy/ordering)

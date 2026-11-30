@@ -6,7 +6,7 @@
 <div class="phead">
   <h1>{{ _p("menu", "Log") }}</h1>
   <div class="pactions">
-    {% set ar_key = 'audit' %}{% set ar_seconds = refresh or 30 %}{% set ar_on = refresh > 0 %}{% include "autorefresh.html" %}
+    {% set ar_label = _("Refresh every") %}{% set ar_key = 'audit' %}{% set ar_seconds = refresh or 30 %}{% set ar_on = refresh > 0 %}{% include "autorefresh.html" %}
     <form method="post" action="/me/settings/refresh" class="segbtn" aria-label="{{ _t('Refresh interval') }}">
       <input type="hidden" name="csrf_token" value="{{ csrf }}"><input type="hidden" name="next" value="/admin/jobs">
       {% for n in intervals %}<button name="seconds" value="{{ n }}"{% if n == refresh %} class="on" aria-pressed="true"{% endif %}>{{ _("%(n)s s", n=n) }}</button>{% endfor %}

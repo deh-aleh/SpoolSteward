@@ -4,7 +4,7 @@
 {% block head %}<link rel="stylesheet" href="/admin/static/css/pages.css?v={{ app_version }}">{% endblock %}
 {% block body %}
 <div class="phead"><h1>{{ _p("menu", "Settings") }}</h1></div>
-<p class="pinfo">{{ me.username }}, {{ _("local account") if me.provider == 'local' else _("RADIUS (%(provider)s)", provider=me.provider) }}</p>
+<p class="pinfo">{{ me.username }}, {{ _("local account") if me.provider == 'local' else me.provider|upper }}</p>
 <div class="cols">
 <div class="col-main">
 <section class="blk">

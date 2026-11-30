@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: spoolsteward VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-15 19:58+0100\n"
+"POT-Creation-Date: 2026-11-17 18:19+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: zh\n"
@@ -113,40 +113,40 @@ msgstr "没有可用的扫描仪。"
 msgid "%(name)s is already scanning: wait for it to finish."
 msgstr "%(name)s 正在扫描：请等待其完成。"
 
-#: spoolsteward/admin/common.py:118 spoolsteward/i18n.py:165
+#: spoolsteward/admin/common.py:120 spoolsteward/i18n.py:165
 msgid "pending"
 msgstr "待处理"
 
-#: spoolsteward/admin/common.py:118 spoolsteward/i18n.py:165
+#: spoolsteward/admin/common.py:120 spoolsteward/i18n.py:165
 msgid "approved"
 msgstr "已批准"
 
-#: spoolsteward/admin/common.py:118 spoolsteward/i18n.py:165
+#: spoolsteward/admin/common.py:120 spoolsteward/i18n.py:165
 msgid "rejected"
 msgstr "已拒绝"
 
-#: spoolsteward/admin/common.py:118 spoolsteward/admin/templates/keys.html:27
+#: spoolsteward/admin/common.py:120 spoolsteward/admin/templates/keys.html:27
 #: spoolsteward/i18n.py:165
 msgid "expired"
 msgstr "已过期"
 
-#: spoolsteward/admin/common.py:117 spoolsteward/i18n.py:165
+#: spoolsteward/admin/common.py:119 spoolsteward/i18n.py:165
 msgid "canceled"
 msgstr "已取消"
 
-#: spoolsteward/admin/common.py:117 spoolsteward/i18n.py:166
+#: spoolsteward/admin/common.py:119 spoolsteward/i18n.py:166
 msgid "accepted"
 msgstr "已接受"
 
-#: spoolsteward/admin/common.py:117 spoolsteward/i18n.py:166
+#: spoolsteward/admin/common.py:119 spoolsteward/i18n.py:166
 msgid "denied"
 msgstr "已拒绝"
 
-#: spoolsteward/admin/common.py:117 spoolsteward/i18n.py:166
+#: spoolsteward/admin/common.py:119 spoolsteward/i18n.py:166
 msgid "completed"
 msgstr "已完成"
 
-#: spoolsteward/admin/common.py:117 spoolsteward/i18n.py:166
+#: spoolsteward/admin/common.py:119 spoolsteward/i18n.py:166
 msgid "failed"
 msgstr "失败"
 
@@ -154,18 +154,18 @@ msgstr "失败"
 msgid "held"
 msgstr "已挂起"
 
-#: spoolsteward/admin/common.py:119
+#: spoolsteward/admin/common.py:121
 #: spoolsteward/admin/templates/printers.html:29
 #: spoolsteward/admin/templates/user_edit.html:25 spoolsteward/i18n.py:167
 msgid "active"
 msgstr "有效"
 
-#: spoolsteward/admin/common.py:119 spoolsteward/admin/templates/keys.html:26
+#: spoolsteward/admin/common.py:121 spoolsteward/admin/templates/keys.html:26
 #: spoolsteward/i18n.py:167
 msgid "revoked"
 msgstr "已撤销"
 
-#: spoolsteward/admin/common.py:119 spoolsteward/i18n.py:167
+#: spoolsteward/admin/common.py:121 spoolsteward/i18n.py:167
 msgid "ended"
 msgstr "已结束"
 
@@ -516,14 +516,14 @@ msgid "integrity OK (sha256 matches)"
 msgstr "完整性正常（sha256 匹配）"
 
 #: spoolsteward/admin/audit_view.py:16 spoolsteward/admin/audit_view.py:20
-#: spoolsteward/admin/printers.py:519 spoolsteward/admin/printers.py:553
+#: spoolsteward/admin/printers.py:520 spoolsteward/admin/printers.py:554
 #: spoolsteward/admin/templates/print.html:36
 #: spoolsteward/policy/keepalive.py:174
 msgid "colour"
 msgstr "彩色"
 
 #: spoolsteward/admin/audit_view.py:16 spoolsteward/admin/audit_view.py:17
-#: spoolsteward/admin/printers.py:519 spoolsteward/admin/printers.py:553
+#: spoolsteward/admin/printers.py:520 spoolsteward/admin/printers.py:554
 #: spoolsteward/policy/keepalive.py:174
 msgid "black and white"
 msgstr "黑白"
@@ -715,7 +715,7 @@ msgstr "备份失败：%(message)s"
 msgid "Backup “%(name)s” deleted. The files already written in the folder stay where they are"
 msgstr "已删除备份“%(name)s”。文件夹中已写入的文件会保留在原处"
 
-#: spoolsteward/admin/common.py:56 spoolsteward/admin/templates/report.html:15
+#: spoolsteward/admin/common.py:56 spoolsteward/admin/templates/report.html:13
 msgid "Today"
 msgstr "今天"
 
@@ -723,36 +723,36 @@ msgstr "今天"
 msgid "Yesterday"
 msgstr "昨天"
 
-#: spoolsteward/admin/common.py:70 spoolsteward/admin/common.py:83
+#: spoolsteward/admin/common.py:71 spoolsteward/admin/common.py:85
 #, python-format
 msgid "today at %(time)s"
 msgstr "今天 %(time)s"
 
-#: spoolsteward/admin/common.py:72
+#: spoolsteward/admin/common.py:73
 #, python-format
 msgid "yesterday at %(time)s"
 msgstr "昨天 %(time)s"
 
-#: spoolsteward/admin/common.py:85
+#: spoolsteward/admin/common.py:87
 #, python-format
 msgid "tomorrow at %(time)s"
 msgstr "明天 %(time)s"
 
-#: spoolsteward/admin/common.py:118
+#: spoolsteward/admin/common.py:120
 msgid "on hold"
 msgstr "已暂停"
 
-#: spoolsteward/admin/common.py:119
+#: spoolsteward/admin/common.py:121
 #: spoolsteward/admin/templates/user_edit.html:25
 msgid "disabled"
 msgstr "已停用"
 
-#: spoolsteward/admin/common.py:252
+#: spoolsteward/admin/common.py:254
 #, python-format
 msgid "invalid limit %(value)s"
 msgstr "限额无效：%(value)s"
 
-#: spoolsteward/admin/common.py:255
+#: spoolsteward/admin/common.py:257
 #, python-format
 msgid "limit too large (max %(max)s)"
 msgstr "限额过大（最大 %(max)s）"
@@ -1001,273 +1001,272 @@ msgstr "进纸失败次数"
 msgid "Ink used (total)"
 msgstr "已用墨水（总计）"
 
-#: spoolsteward/admin/printers.py:224 spoolsteward/admin/printers.py:334
+#: spoolsteward/admin/printers.py:225 spoolsteward/admin/printers.py:335
 #: spoolsteward/policy/keepalive.py:163
 msgid "CUPS does not answer"
 msgstr "CUPS 没有响应"
 
-#: spoolsteward/admin/printers.py:246
+#: spoolsteward/admin/printers.py:247
 #, python-format
 msgid "Test printer %(name)s created: it writes PDFs, it uses no paper"
 msgstr "已创建测试打印机 %(name)s：它写入 PDF，不消耗纸张"
 
-#: spoolsteward/admin/printers.py:246 spoolsteward/admin/printers.py:275
-#: spoolsteward/admin/printers.py:354 spoolsteward/admin/printers.py:358
+#: spoolsteward/admin/printers.py:247 spoolsteward/admin/printers.py:276
+#: spoolsteward/admin/printers.py:355 spoolsteward/admin/printers.py:359
 msgid "CUPS did not accept the request"
 msgstr "CUPS 没有接受该请求"
 
-#: spoolsteward/admin/printers.py:261 spoolsteward/admin/printers.py:309
-#: spoolsteward/admin/printers.py:337 spoolsteward/admin/printers.py:446
+#: spoolsteward/admin/printers.py:262 spoolsteward/admin/printers.py:310
+#: spoolsteward/admin/printers.py:338 spoolsteward/admin/printers.py:447
 #, python-format
 msgid "%(name)s: printer not found"
 msgstr "%(name)s：找不到打印机"
 
-#: spoolsteward/admin/printers.py:264
+#: spoolsteward/admin/printers.py:265
 #, python-format
 msgid "%(name)s answers: only virtual printers and printers that do not answer can be deleted from here"
 msgstr "%(name)s 有响应：此处只能删除虚拟打印机和无响应的打印机"
 
-#: spoolsteward/admin/printers.py:275
+#: spoolsteward/admin/printers.py:276
 #, python-format
 msgid "%(name)s deleted"
 msgstr "已删除 %(name)s"
 
-#: spoolsteward/admin/printers.py:294
+#: spoolsteward/admin/printers.py:295
 #, python-format
 msgid "The name %(name)s is forgotten"
 msgstr "已忘记名称 %(name)s"
 
-#: spoolsteward/admin/printers.py:294
+#: spoolsteward/admin/printers.py:295
 #, python-format
 msgid "%(name)s was not in the list"
 msgstr "%(name)s 不在列表中"
 
-#: spoolsteward/admin/printers.py:339
+#: spoolsteward/admin/printers.py:340
 msgid "That is already its name"
 msgstr "这已经是它的名称"
 
-#: spoolsteward/admin/printers.py:341
+#: spoolsteward/admin/printers.py:342
 #, python-format
 msgid "A queue called %(name)s already exists"
 msgstr "已存在名为 %(name)s 的队列"
 
-#: spoolsteward/admin/printers.py:343
+#: spoolsteward/admin/printers.py:344
 #, python-format
 msgid "%(name)s has jobs waiting: rename it when the queue is empty"
 msgstr "%(name)s 中有等待的作业：请在队列清空后再重命名"
 
-#: spoolsteward/admin/printers.py:346
+#: spoolsteward/admin/printers.py:347
 #, python-format
 msgid "%(name)s can not be renamed: its driver is not known to the gateway"
 msgstr "无法重命名 %(name)s：网关不知道它的驱动程序"
 
-#: spoolsteward/admin/printers.py:384
+#: spoolsteward/admin/printers.py:385
 msgid "Queue names use letters, digits and . _ @ + - only (max 127)"
 msgstr "队列名称只能使用字母、数字和 . _ @ + -（最多 127 个字符）"
 
-#: spoolsteward/admin/printers.py:397
+#: spoolsteward/admin/printers.py:398
 #, python-format
 msgid "%(old)s is now called %(new)s. Computers and phones set up by hand with the old address must be set up again."
 msgstr "%(old)s 现在名为 %(new)s。使用旧地址手动配置的电脑和手机需要重新配置。"
 
-#: spoolsteward/admin/printers.py:406
+#: spoolsteward/admin/printers.py:407
 #, python-format
 msgid "%(n)s new printer added"
 msgid_plural "%(n)s new printers added"
 msgstr[0] "已添加 %(n)s 台新打印机"
 
-#: spoolsteward/admin/printers.py:410
+#: spoolsteward/admin/printers.py:411
 msgid "No new printer found"
 msgstr "未发现新打印机"
 
-#: spoolsteward/admin/printers.py:416
+#: spoolsteward/admin/printers.py:417
 #, python-format
 msgid "USB printer %(model)s found, but CUPS has no driver for it: it can not be added"
 msgstr "发现 USB 打印机 %(model)s，但 CUPS 没有它的驱动程序：无法添加"
 
-#: spoolsteward/admin/printers.py:417
+#: spoolsteward/admin/printers.py:418
 #, python-format
 msgid "CUPS did not accept the new printer %(model)s"
 msgstr "CUPS 未接受新打印机 %(model)s"
 
-#: spoolsteward/admin/printers.py:443
+#: spoolsteward/admin/printers.py:444
 #, python-format
 msgid "%(name)s is a virtual printer: maintenance is only for physical ones"
 msgstr "%(name)s 是虚拟打印机：维护功能仅适用于实体打印机"
 
-#: spoolsteward/admin/printers.py:470 spoolsteward/admin/printers.py:546
+#: spoolsteward/admin/printers.py:471 spoolsteward/admin/printers.py:547
 #, python-format
 msgid "%(name)s does not print in colour"
 msgstr "%(name)s 不支持彩色打印"
 
-#: spoolsteward/admin/printers.py:479
+#: spoolsteward/admin/printers.py:480
 #, python-format
 msgid "%(name)s: periodic print %(every)s, %(mode)s. The settings are saved; turn it on or off with the switch"
 msgstr "%(name)s：定期打印%(every)s，%(mode)s。设置已保存；请用开关启用或停用"
 
-#: spoolsteward/admin/printers.py:480
+#: spoolsteward/admin/printers.py:481
 #: spoolsteward/admin/templates/printers.html:172
 msgid "in colour"
 msgstr "彩色"
 
-#: spoolsteward/admin/printers.py:480
+#: spoolsteward/admin/printers.py:481
 #: spoolsteward/admin/templates/printers.html:172
 msgid "in black and white"
 msgstr "黑白"
 
-#: spoolsteward/admin/printers.py:499
+#: spoolsteward/admin/printers.py:500
 #, python-format
 msgid "%(name)s: periodic print turned on (%(every)s)"
 msgstr "%(name)s：已启用定期打印（%(every)s）"
 
-#: spoolsteward/admin/printers.py:499
+#: spoolsteward/admin/printers.py:500
 #, python-format
 msgid "%(name)s: periodic print turned off"
 msgstr "%(name)s：已停用定期打印"
 
-#: spoolsteward/admin/printers.py:509
+#: spoolsteward/admin/printers.py:510
 #: spoolsteward/admin/templates/print.html:40
 #: spoolsteward/admin/templates/printers.html:156
 #: spoolsteward/admin/templates/printers.html:221
 msgid "Not answering"
 msgstr "无响应"
 
-#: spoolsteward/admin/printers.py:509
+#: spoolsteward/admin/printers.py:510
 #: spoolsteward/admin/templates/printers.html:153
 #, fuzzy, python-format
 msgid "%(n)s in queue"
 msgstr "队列中 %(n)s 个"
 
-#: spoolsteward/admin/printers.py:510
+#: spoolsteward/admin/printers.py:511
 #: spoolsteward/admin/templates/printers.html:158
 msgid "not accepting jobs"
 msgstr "不接受作业"
 
-#: spoolsteward/admin/printers.py:511
+#: spoolsteward/admin/printers.py:512
 #, python-format
 msgid "%(jobs)s jobs, %(pages)s pages, last %(when)s"
 msgstr "%(jobs)s 个作业，%(pages)s 页，最近 %(when)s"
 
-#: spoolsteward/admin/printers.py:514
+#: spoolsteward/admin/printers.py:515
 #: spoolsteward/admin/templates/printers.html:200
 msgid "scans"
 msgstr "扫描"
 
-#: spoolsteward/admin/printers.py:514
+#: spoolsteward/admin/printers.py:515
 #, python-format
 msgid "%(n)s, last %(when)s"
 msgstr "%(n)s 次，最近 %(when)s"
 
-#: spoolsteward/admin/printers.py:515
+#: spoolsteward/admin/printers.py:516
 #: spoolsteward/admin/templates/printers.html:206
 #, python-format
 msgid "%(n)s pages/min"
 msgstr "%(n)s 页/分钟"
 
-#: spoolsteward/admin/printers.py:515
+#: spoolsteward/admin/printers.py:516
 #: spoolsteward/admin/templates/printers.html:206
 #, python-format
 msgid "colour %(n)s"
 msgstr "彩色 %(n)s"
 
-#: spoolsteward/admin/printers.py:518
+#: spoolsteward/admin/printers.py:519
 #, python-format
 msgid "Test print · %(title)s"
 msgstr "测试打印 · %(title)s"
 
-#: spoolsteward/admin/printers.py:519
+#: spoolsteward/admin/printers.py:520
 #, python-format
 msgid "queue %(name)s · %(when)s · %(mode)s"
 msgstr "队列 %(name)s · %(when)s · %(mode)s"
 
-#: spoolsteward/admin/printers.py:520
+#: spoolsteward/admin/printers.py:521
 msgid "Ink left"
 msgstr "剩余墨水"
 
-#: spoolsteward/admin/printers.py:521 spoolsteward/admin/printers.py:527
+#: spoolsteward/admin/printers.py:522 spoolsteward/admin/printers.py:528
 #: spoolsteward/admin/templates/jobs.html:21
 #: spoolsteward/admin/templates/user_edit.html:24
 #: spoolsteward/admin/templates/users.html:11
-#: spoolsteward/admin/templates/users.html:20
 msgid "State"
 msgstr "状态"
 
-#: spoolsteward/admin/printers.py:521
+#: spoolsteward/admin/printers.py:522
 msgid "Printer counters"
 msgstr "打印机计数器"
 
-#: spoolsteward/admin/printers.py:522
+#: spoolsteward/admin/printers.py:523
 msgid "From the gateway"
 msgstr "来自网关"
 
-#: spoolsteward/admin/printers.py:523
+#: spoolsteward/admin/printers.py:524
 #: spoolsteward/admin/templates/actions.html:24
 #: spoolsteward/admin/templates/archive_view.html:22
 #: spoolsteward/admin/templates/printers.html:198
 msgid "Details"
 msgstr "详情"
 
-#: spoolsteward/admin/printers.py:523
+#: spoolsteward/admin/printers.py:524
 #: spoolsteward/admin/templates/printers.html:203
 msgid "Serial number"
 msgstr "序列号"
 
-#: spoolsteward/admin/printers.py:523
+#: spoolsteward/admin/printers.py:524
 #: spoolsteward/admin/templates/printers.html:205
 msgid "Model"
 msgstr "型号"
 
-#: spoolsteward/admin/printers.py:524
+#: spoolsteward/admin/printers.py:525
 #: spoolsteward/admin/templates/printers.html:206
 msgid "Speed"
 msgstr "速度"
 
-#: spoolsteward/admin/printers.py:524
+#: spoolsteward/admin/printers.py:525
 #: spoolsteward/admin/templates/printers.html:207
 msgid "Paper ready"
 msgstr "已装纸张"
 
-#: spoolsteward/admin/printers.py:525
+#: spoolsteward/admin/printers.py:526
 #: spoolsteward/admin/templates/printers.html:208
 msgid "Location"
 msgstr "位置"
 
-#: spoolsteward/admin/printers.py:525
+#: spoolsteward/admin/printers.py:526
 #: spoolsteward/admin/templates/printers.html:209
 msgid "Connection"
 msgstr "连接"
 
-#: spoolsteward/admin/printers.py:526
+#: spoolsteward/admin/printers.py:527
 #: spoolsteward/admin/templates/printers.html:210
 msgid "Alerts"
 msgstr "警告"
 
-#: spoolsteward/admin/printers.py:527
+#: spoolsteward/admin/printers.py:528
 #: spoolsteward/admin/templates/printers.html:211
 #: spoolsteward/admin/templates/scan.html:15
 msgid "Scanner"
 msgstr "扫描仪"
 
-#: spoolsteward/admin/printers.py:527
+#: spoolsteward/admin/printers.py:528
 #: spoolsteward/admin/templates/printers.html:211
 #: spoolsteward/admin/templates/scan.html:79
 msgid "Feeder"
 msgstr "进纸器"
 
-#: spoolsteward/admin/printers.py:528
+#: spoolsteward/admin/printers.py:529
 msgid "Resolutions"
 msgstr "分辨率"
 
-#: spoolsteward/admin/printers.py:529
+#: spoolsteward/admin/printers.py:530
 msgid "Formats"
 msgstr "格式"
 
-#: spoolsteward/admin/printers.py:543
+#: spoolsteward/admin/printers.py:544
 #, python-format
 msgid "%(name)s does not answer (off or unplugged?): nothing to print"
 msgstr "%(name)s 没有响应（已关闭或被拔掉？）：没有可打印的内容"
 
-#: spoolsteward/admin/printers.py:553
+#: spoolsteward/admin/printers.py:554
 #, python-format
 msgid "Test print sent to %(name)s (%(mode)s)"
 msgstr "已向 %(name)s 发送测试打印（%(mode)s）"
@@ -1367,18 +1366,17 @@ msgstr "%(user)s 现在可以登录"
 msgid "Registration of %(user)s rejected: the account was deleted"
 msgstr "已拒绝 %(user)s 的注册：账户已删除"
 
-#: spoolsteward/admin/reports.py:163
+#: spoolsteward/admin/reports.py:162
 msgid "The dates must look like 2026-10-31"
 msgstr "日期格式应为 2026-10-31"
 
-#: spoolsteward/admin/reports.py:166
+#: spoolsteward/admin/reports.py:165
 msgid "The end of the period is before its start"
 msgstr "结束日期早于开始日期"
 
 #: spoolsteward/admin/reports.py:171
-#, python-format
-msgid "The number of users must be between 1 and %(max)s"
-msgstr "用户数量必须在 1 到 %(max)s 之间"
+msgid "The number of users must be 1 or more"
+msgstr "用户数必须至少为 1"
 
 #: spoolsteward/admin/requests.py:46
 msgid "choose the last day the permission is valid"
@@ -1548,7 +1546,7 @@ msgstr "时间"
 #: spoolsteward/admin/templates/jobs.html:19
 #: spoolsteward/admin/templates/login.html:8
 #: spoolsteward/admin/templates/register.html:13
-#: spoolsteward/admin/templates/report.html:49
+#: spoolsteward/admin/templates/report.html:40
 #: spoolsteward/admin/templates/requests.html:62
 #: spoolsteward/admin/templates/user_new.html:14
 #: spoolsteward/admin/templates/users.html:11
@@ -2466,7 +2464,7 @@ msgstr "页数限额"
 #: spoolsteward/admin/templates/group_edit.html:19
 #: spoolsteward/admin/templates/groups.html:10
 #: spoolsteward/admin/templates/groups.html:17
-#: spoolsteward/admin/templates/report.html:13
+#: spoolsteward/admin/templates/report.html:11
 #: spoolsteward/admin/templates/user_edit.html:35
 msgid "Period"
 msgstr "周期"
@@ -2506,11 +2504,10 @@ msgstr "删除 %(name)s"
 
 #: spoolsteward/admin/templates/groups.html:10
 #: spoolsteward/admin/templates/register.html:17
-#: spoolsteward/admin/templates/report.html:49
+#: spoolsteward/admin/templates/report.html:40
 #: spoolsteward/admin/templates/user_edit.html:18
 #: spoolsteward/admin/templates/user_new.html:16
 #: spoolsteward/admin/templates/users.html:11
-#: spoolsteward/admin/templates/users.html:16
 msgid "Group"
 msgstr "群组"
 
@@ -2522,8 +2519,9 @@ msgstr "成员"
 #: spoolsteward/admin/templates/groups.html:10
 #: spoolsteward/admin/templates/groups.html:15
 #: spoolsteward/admin/templates/me.html:21
+#: spoolsteward/admin/templates/report.html:40
 #: spoolsteward/admin/templates/users.html:11
-#: spoolsteward/admin/templates/users.html:17
+#: spoolsteward/admin/templates/users.html:18
 msgid "Prints"
 msgstr "打印"
 
@@ -2531,10 +2529,10 @@ msgstr "打印"
 #: spoolsteward/admin/templates/groups.html:16
 #: spoolsteward/admin/templates/me.html:21
 #: spoolsteward/admin/templates/print.html:63
-#: spoolsteward/admin/templates/report.html:49
+#: spoolsteward/admin/templates/report.html:40
 #: spoolsteward/admin/templates/request_quota.html:16
 #: spoolsteward/admin/templates/users.html:11
-#: spoolsteward/admin/templates/users.html:18
+#: spoolsteward/admin/templates/users.html:19
 msgid "Pages"
 msgstr "页数"
 
@@ -2555,6 +2553,10 @@ msgstr "无限制"
 #: spoolsteward/admin/templates/groups.html:22
 msgid "No groups."
 msgstr "没有群组。"
+
+#: spoolsteward/admin/templates/jobs.html:9
+msgid "Refresh every"
+msgstr "刷新间隔"
 
 #: spoolsteward/admin/templates/jobs.html:10
 msgid "Refresh interval"
@@ -2607,7 +2609,6 @@ msgstr "（%(user)s）"
 
 #: spoolsteward/admin/templates/keys.html:13
 #: spoolsteward/admin/templates/users.html:11
-#: spoolsteward/admin/templates/users.html:19
 msgid "Keys"
 msgstr "密钥"
 
@@ -2846,12 +2847,6 @@ msgstr "无群组"
 #: spoolsteward/admin/templates/settings.html:7
 msgid "local account"
 msgstr "本地账户"
-
-#: spoolsteward/admin/templates/me.html:13
-#: spoolsteward/admin/templates/settings.html:7
-#, python-format
-msgid "RADIUS (%(provider)s)"
-msgstr "RADIUS（%(provider)s）"
 
 #: spoolsteward/admin/templates/me.html:18
 #: spoolsteward/admin/templates/requests.html:67
@@ -3121,6 +3116,10 @@ msgstr "你可以在 %(window)s 打印。"
 #: spoolsteward/admin/templates/print.html:9
 msgid "Your account is not allowed to use any of the printers. <a href=\"/me\">Account</a> shows what you may print on."
 msgstr "你的账户不能使用任何打印机。<a href=\"/me\">账户</a>页面显示你可以使用的打印机。"
+
+#: spoolsteward/admin/templates/print.html:11
+msgid "No printer is answering. Check them in <a href=\"/admin/printers\">Printers</a>."
+msgstr "没有打印机响应。请在<a href=\"/admin/printers\">打印机</a>中检查。"
 
 #: spoolsteward/admin/templates/print.html:11
 msgid "No printer is answering. Tell an administrator."
@@ -3590,6 +3589,7 @@ msgid "Through the gateway"
 msgstr "经由网关"
 
 #: spoolsteward/admin/templates/printers.html:188
+#: spoolsteward/admin/templates/report.html:36
 #, python-format
 msgid "%(n)s print"
 msgid_plural "%(n)s prints"
@@ -3786,105 +3786,87 @@ msgstr "已配置 RADIUS：有人可能抢注尚未登录过的同事的用户�
 msgid "Open registration"
 msgstr "开放注册"
 
-#: spoolsteward/admin/templates/report.html:9
-msgid "It counts the prints that used paper (completed, waiting or running); scans are not included. Prints that were already moved to the compressed archive are not in the report."
-msgstr "统计用过纸张的打印（已完成、等待中或进行中），不含扫描。已移入压缩归档的打印不在报告中。"
-
-#: spoolsteward/admin/templates/report.html:15
+#: spoolsteward/admin/templates/report.html:13
 msgid "Last 7 days"
 msgstr "最近 7 天"
 
-#: spoolsteward/admin/templates/report.html:15
+#: spoolsteward/admin/templates/report.html:13
 msgid "This month"
 msgstr "本月"
 
-#: spoolsteward/admin/templates/report.html:15
+#: spoolsteward/admin/templates/report.html:13
 msgid "Last month"
 msgstr "上个月"
 
-#: spoolsteward/admin/templates/report.html:15
+#: spoolsteward/admin/templates/report.html:13
 msgid "Last 30 days"
 msgstr "最近 30 天"
 
-#: spoolsteward/admin/templates/report.html:15
+#: spoolsteward/admin/templates/report.html:13
 msgid "This year"
 msgstr "今年"
 
-#: spoolsteward/admin/templates/report.html:19
+#: spoolsteward/admin/templates/report.html:16
 msgid "From"
 msgstr "起始"
 
-#: spoolsteward/admin/templates/report.html:20
+#: spoolsteward/admin/templates/report.html:17
 msgid "To (included)"
 msgstr "到（含）"
 
-#: spoolsteward/admin/templates/report.html:22
-msgid "Dates are written year-month-day, for example 2026-10-31."
-msgstr "日期按 年-月-日 书写，例如 2026-10-31。"
-
-#: spoolsteward/admin/templates/report.html:25
+#: spoolsteward/admin/templates/report.html:20
 msgid "Show the first … users"
 msgstr "显示前 … 位用户"
 
-#: spoolsteward/admin/templates/report.html:25
+#: spoolsteward/admin/templates/report.html:21
 msgid "all"
 msgstr "全部"
 
-#: spoolsteward/admin/templates/report.html:27
-msgid "Detailed report: also how many prints each user made on each printer"
-msgstr "详细报表：同时列出每位用户在每台打印机上的打印数"
-
-#: spoolsteward/admin/templates/report.html:30
+#: spoolsteward/admin/templates/report.html:22
 msgid "Leave out these groups"
 msgstr "排除这些组"
 
-#: spoolsteward/admin/templates/report.html:35
+#: spoolsteward/admin/templates/report.html:24
+msgid "Detailed report: also how many prints each user made on each printer"
+msgstr "详细报表：同时列出每位用户在每台打印机上的打印数"
+
+#: spoolsteward/admin/templates/report.html:27
 msgid "Show"
 msgstr "显示"
 
-#: spoolsteward/admin/templates/report.html:36
+#: spoolsteward/admin/templates/report.html:28
 msgid "Download CSV"
 msgstr "下载 CSV"
 
-#: spoolsteward/admin/templates/report.html:37
+#: spoolsteward/admin/templates/report.html:29
 msgid "Download PDF"
 msgstr "下载 PDF"
 
-#: spoolsteward/admin/templates/report.html:39
+#: spoolsteward/admin/templates/report.html:31
 msgid "The PDF is in English and can only show Western letters (other characters appear as ?): the CSV has every name as it is."
 msgstr "PDF 为英文，只能显示西文字母（其他字符显示为 ?）：CSV 中保留每个名字的原样。"
 
-#: spoolsteward/admin/templates/report.html:44
+#: spoolsteward/admin/templates/report.html:35
 msgid "The period reaches back before the oldest row of the active audit: older prints are in the archive and are not counted here."
 msgstr "该时间段早于当前审计中最早的记录：更早的打印在归档中，此处不计入。"
 
-#: spoolsteward/admin/templates/report.html:45
+#: spoolsteward/admin/templates/report.html:36
 #, python-format
 msgid "%(n)s user"
 msgid_plural "%(n)s users"
 msgstr[0] "%(n)s 位用户"
 
-#: spoolsteward/admin/templates/report.html:45
-#, python-format
-msgid "%(jobs)s jobs"
-msgstr "%(jobs)s 个作业"
-
-#: spoolsteward/admin/templates/report.html:45
+#: spoolsteward/admin/templates/report.html:36
 #, python-format
 msgid "%(pages)s pages"
 msgstr "%(pages)s 页"
 
-#: spoolsteward/admin/templates/report.html:46
+#: spoolsteward/admin/templates/report.html:37
 #, python-format
 msgid "only the first %(top)s are listed"
 msgstr "仅列出前 %(top)s 位"
 
-#: spoolsteward/admin/templates/report.html:49
-#: spoolsteward/admin/templates/request_quota.html:16
-msgid "Jobs"
-msgstr "作业"
-
-#: spoolsteward/admin/templates/report.html:55
+#: spoolsteward/admin/templates/report.html:46
 msgid "No prints in this period."
 msgstr "该时间段内没有打印。"
 
@@ -3964,6 +3946,10 @@ msgstr "最多可同时有 %(n)s 个未处理的申请。管理员会审核，�
 #, python-format
 msgid "%(what)s — used %(used)s of %(total)s, <b>%(period)s</b> limit (resets on %(date)s)"
 msgstr "%(what)s — 已用 %(used)s / %(total)s，<b>%(period)s</b>限额（%(date)s 重置）"
+
+#: spoolsteward/admin/templates/request_quota.html:16
+msgid "Jobs"
+msgstr "作业"
 
 #: spoolsteward/admin/templates/request_quota.html:18
 msgid "How many more"
@@ -4127,6 +4113,10 @@ msgstr "删除所有已结束或已撤销的额度授予？有效的不受影响
 #: spoolsteward/admin/templates/requests.html:139
 msgid "Delete ended grants"
 msgstr "删除已结束的额度授予"
+
+#: spoolsteward/admin/templates/scan.html:7
+msgid "No scanner is answering. Check them in <a href=\"/admin/printers\">Printers</a>."
+msgstr "没有扫描仪响应。请在<a href=\"/admin/printers\">打印机</a>中检查。"
 
 #: spoolsteward/admin/templates/scan.html:7
 msgid "No scanner is answering."
@@ -4958,13 +4948,13 @@ msgstr "等待批准"
 msgid "password not set"
 msgstr "未设置密码"
 
-#: spoolsteward/admin/templates/users.html:19
+#: spoolsteward/admin/templates/users.html:20
 #, python-format
 msgid "%(n)s active"
 msgid_plural "%(n)s active"
 msgstr[0] "%(n)s 个有效"
 
-#: spoolsteward/admin/templates/users.html:23
+#: spoolsteward/admin/templates/users.html:25
 msgid "No users."
 msgstr "没有用户。"
 

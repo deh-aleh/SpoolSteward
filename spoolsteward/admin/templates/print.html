@@ -1,14 +1,14 @@
 {% extends "base.html" %}
 {% block title %}{{ _p("menu", "Print") }}{% endblock %}
 {% block body %}
-{% from "macros.html" import seg, stepper %}
+{% from "macros.html" import seg, stepper, empty %}
 <div class="phead"><h1>{{ _p("menu", "Print") }}</h1></div>
 {% if flashes|selectattr(0, 'equalto', 'ok')|list %}<p class="note pt-after"><a href="/me#recent">{{ _("See it in Account") }}</a></p>{% endif %}
 {% if outside_hours %}<p class="lock pt-hours">{{ icon("lock") }}{{ _("You can print %(window)s.", window=outside_hours) }}</p>{% endif %}
 {% if forbidden_all %}
   <p>{{ _("Your account is not allowed to use any of the printers. <a href=\"/me\">Account</a> shows what you may print on.") }}</p>
 {% elif not queues %}
-  <p>{{ _("No printer is answering. Tell an administrator.") }}</p>
+  {% if me.is_admin %}{{ empty(_("No printer is answering. Check them in <a href=\"/admin/printers\">Printers</a>.")) }}{% else %}{{ empty(_("No printer is answering. Tell an administrator.")) }}{% endif %}
 {% else %}
 <form method="post" action="/me/print" enctype="multipart/form-data" id="pf" data-keep class="printform">
   <input type="hidden" name="csrf_token" value="{{ csrf }}">

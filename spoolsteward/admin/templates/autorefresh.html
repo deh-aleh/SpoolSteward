@@ -2,5 +2,5 @@
    The choice is remembered by the browser, per page; the page does not reload while a window or a row is open or something is being typed. #}
 <span class="ar" data-ar-key="{{ ar_key }}" data-ar-secs="{{ ar_seconds|int }}" data-ar-on="{{ '1' if ar_on else '0' }}">
   <button type="button" class="switch" role="switch" id="ar-{{ ar_key }}" aria-checked="false" aria-labelledby="ar-{{ ar_key }}-t"><i></i></button>
-  <span id="ar-{{ ar_key }}-t">{{ _("Refresh every %(n)s s", n=ar_seconds) }}</span>
+  <span id="ar-{{ ar_key }}-t">{{ ar_label or _("Refresh every %(n)s s", n=ar_seconds) }}</span>
 </span>

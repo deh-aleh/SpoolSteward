@@ -1,10 +1,10 @@
 {% extends "base.html" %}
-{% from "macros.html" import seg, status %}
+{% from "macros.html" import seg, status, empty %}
 {% block title %}{{ _p("menu", "Scan") }}{% endblock %}
 {% block body %}
 <div class="phead"><h1>{{ _p("menu", "Scan") }}</h1></div>
 {% if not enabled %}
-<p class="sc-none">{{ _("No scanner is answering.") }}</p>
+{% if me.is_admin %}{{ empty(_("No scanner is answering. Check them in <a href=\"/admin/printers\">Printers</a>."), "sc-none") }}{% else %}{{ empty(_("No scanner is answering."), "sc-none") }}{% endif %}
 {% endif %}
 <div class="scancols">
 <div class="scanmain">

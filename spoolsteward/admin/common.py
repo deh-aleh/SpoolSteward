@@ -57,7 +57,8 @@ def day_label(dt: datetime | None) -> str:
     if (today - day).days == 1:
         return i18n.gettext("Yesterday")
     pattern = "EEEE d MMMM" if day.year == today.year else "EEEE d MMMM y"
-    return format_date(day, pattern, locale=i18n.current())
+    text = format_date(day, pattern, locale=i18n.current())
+    return text[:1].upper() + text[1:]  # a heading: "Venerdì 13 novembre", like "Oggi" and "Ieri" (the locales write weekdays in lowercase)
 
 
 def near_time(dt: datetime | None) -> str:
@@ -70,7 +71,8 @@ def near_time(dt: datetime | None) -> str:
         return i18n.gettext("today at %(time)s", time=clock)
     if (today - local.date()).days == 1:
         return i18n.gettext("yesterday at %(time)s", time=clock)
-    return f"{day_label(dt)}, {clock}"
+    pattern = "EEEE d MMMM" if local.year == today.year else "EEEE d MMMM y"
+    return f"{format_date(local.date(), pattern, locale=i18n.current())}, {clock}"  # inside a sentence: the language's own case
 
 
 def next_day(dt: datetime | None) -> str:

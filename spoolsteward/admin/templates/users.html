@@ -7,17 +7,17 @@
 {% macro lim(m) %}{% if m.limit is none %}<span class="muted">{{ _("No limit") }}</span>{% else %}<span {% if m.tip %}title="{{ m.tip }}"{% endif %}>{{ _("%(used)s of %(limit)s per week", used=m.used, limit=m.limit + m.extra) if m.period == 'weekly' else _("%(used)s of %(limit)s per month", used=m.used, limit=m.limit + m.extra) }}{% if m.extra %} <span class="muted">({{ _("%(limit)s + %(extra)s granted", limit=m.limit, extra=m.extra) }})</span>{% endif %}{% if not m.inherited %}<span class="dot-diff" title="{{ _('Different from the group') }}"></span>{% endif %}</span>{% endif %}{% endmacro %}
 <div class="phead"><h1>{{ _p("menu", "People") }}</h1><div class="pactions"><a class="btn" href="/admin/users/new">{{ icon("plus") }}{{ _("New user") }}</a></div></div>
 {% include "_tabs.html" %}
-<div class="urows" role="table" aria-label="{{ _t('Users') }}">
+<div class="urows ulist" role="table" aria-label="{{ _t('Users') }}">
   <div class="urow uhead" role="row"><span role="columnheader">{{ _("User") }}</span><span role="columnheader">{{ _("Group") }}</span><span role="columnheader">{{ _("Prints") }}</span><span role="columnheader">{{ _("Pages") }}</span><span role="columnheader">{{ _("Keys") }}</span><span role="columnheader">{{ _("State") }}</span><span></span></div>
   {% for r in rows %}{% set u = r.u %}{% set v = r.view %}
   <a class="urow" role="row" href="/admin/users/{{ u.id }}/edit">
     <span class="uname" role="cell"><b>{{ u.username }}</b>{% if u.is_admin %} <span class="pill me">{{ _("Admin") }}</span>{% endif %}
-      <span class="l2">{{ _('local') if u.provider == 'local' else u.provider }}{% if u.must_change_password %} · {{ _("Password to change") }}{% endif %}{% if r.waiting %} · {{ _("waiting for approval") }}{% endif %}{% if u.provider == 'local' and not u.password_hash %} · {{ _("password not set") }}{% endif %}</span></span>
-    <span role="cell" data-l="{{ _('Group') }}">{{ r.group }}</span>
-    <span role="cell" data-l="{{ _('Prints') }}">{{ lim(v.jobs) }}</span>
-    <span role="cell" data-l="{{ _('Pages') }}">{{ lim(v.pages) }}</span>
-    <span role="cell" data-l="{{ _('Keys') }}">{{ ngettext("%(n)s active", "%(n)s active", r.key_count) }}</span>
-    <span role="cell" data-l="{{ _('State') }}">{% if not u.enabled %}{{ status('disabled') }}{% else %}{{ status('active') }}{% endif %}</span>
+      <span class="l2">{{ _('local')|capitalize if u.provider == 'local' else u.provider|upper }}{% if u.must_change_password %} · {{ _("Password to change") }}{% endif %}{% if r.waiting %} · {{ _("waiting for approval") }}{% endif %}{% if u.provider == 'local' and not u.password_hash %} · {{ _("password not set") }}{% endif %}</span></span>
+    <span role="cell" class="ugroup">{{ r.group }}</span>
+    <span role="cell" class="ucons" data-l="{{ _('Prints') }}">{{ lim(v.jobs) }}</span>
+    <span role="cell" class="ucons" data-l="{{ _('Pages') }}">{{ lim(v.pages) }}</span>
+    <span role="cell" class="ukeys">{{ ngettext("%(n)s active", "%(n)s active", r.key_count) }}</span>
+    <span role="cell" class="ustate">{% if not u.enabled %}{{ status('disabled') }}{% else %}{{ status('active') }}{% endif %}</span>
     <span role="cell" class="uarrow">{{ icon("chevron-right", "chev") }}</span>
   </a>
   {% else %}<p class="muted">{{ _("No users.") }}</p>{% endfor %}

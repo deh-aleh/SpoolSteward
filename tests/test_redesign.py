@@ -124,6 +124,8 @@ def test_dates_in_words_follow_the_language_of_the_page():
     with i18n.using("it"):
         assert day_label(now) == "Oggi" and day_label(now - timedelta(days=1)) == "Ieri"
         assert near_time(now).startswith("oggi alle ") and next_day(now + timedelta(days=1)).startswith("domani alle ")
-        assert " " in day_label(now - timedelta(days=4))                                              # "giovedì 12 novembre"
+        old = day_label(now - timedelta(days=4))                                                      # "Giovedì 12 novembre"
+        assert " " in old and old[0].isupper()                                                         # like "Oggi" and "Ieri"
+        assert near_time(now - timedelta(days=4))[0].islower()                                         # inside a sentence: the language's own case
     with i18n.using("en"):
         assert day_label(now) == "Today" and near_time(now - timedelta(days=1)).startswith("yesterday at ")
