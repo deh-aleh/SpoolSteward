@@ -9,6 +9,12 @@ Ci sono due modi di stampare: attraverso l'**indirizzo IPP del gateway** (comput
 *Stampa* nel menu (`/me/print`), con la sessione aperta, senza bisogno di chiave.
 
 - File accettati: PDF, JPEG, PNG, GIF, testo semplice — riconosciuti dal loro **contenuto**. Dimensione massima `SPOOLSTEWARD_WEB_UPLOAD_MB` (25); copie fino a `SPOOLSTEWARD_WEB_MAX_COPIES` (20).
+- Le **immagini** (JPEG, PNG, GIF) sono trasformate dal gateway in un PDF di una pagina, per le stampe dal portale e per quelle IPP,
+  così ogni stampante riceve una pagina preparata da CUPS e mai il file immagine: molte stampanti non leggono i JPEG progressive o
+  CMYK, scartano senza errore quelli molto grandi o stampano un JPEG molto più lentamente. L'immagine è adattata alla carta del lavoro
+  (o a quella predefinita della stampante) con un margine di circa 4 mm, ruotata come dicono i dati EXIF, ridotta a 300 dpi, con i
+  colori portati in sRGB e la trasparenza stampata bianca; di una GIF animata si stampa il primo fotogramma. Un'immagine danneggiata è
+  rifiutata, come PNG e GIF oltre 80 milioni di pixel e, via IPP, le immagini oltre `SPOOLSTEWARD_PAGE_COUNT_MAX_MB` (32).
 - Le opzioni dipendono dalla stampante: formato carta (quelli elencati dalla coda), orientamento, colore / bianco e nero (se la coda lo supporta), **intervallo di pagine** (`1,5`, `2-4`, `3-`), copie e un **commento** (50 caratteri) mostrato sotto il nome del file nell'audit. Le pagine contate per il limite sono quelle scelte × copie;
   un intervallo oltre la fine del documento è rifiutato prima di riservare quota.
 - **Orientamento.** *Automatico* segue il file: un PDF con pagine già larghe si stampa in orizzontale. *Orizzontale* su un PDF con pagine verticali ruota ogni pagina di 90° e la rimpicciolisce per farla stare sul foglio (lo fa il portale, perché i filtri PDF di CUPS capovolgono la pagina verticale su alcune stampanti, per esempio le Brother).

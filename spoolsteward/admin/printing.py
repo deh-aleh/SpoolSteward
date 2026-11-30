@@ -21,7 +21,7 @@ from spoolsteward.config import settings
 from spoolsteward.cups_client import list_queues
 from spoolsteward.db.models import User
 from spoolsteward.ipp import codec
-from spoolsteward.policy import audit, control, ordering, permissions, pages as pages_mod
+from spoolsteward.policy import audit, control, imagedoc, ordering, permissions, pages as pages_mod
 from spoolsteward.i18n import _
 
 log = logging.getLogger("spoolsteward.print")
@@ -110,6 +110,7 @@ class _Job:
     ipp_orientation: str = ""   # what is asked of CUPS; for landscape PDFs the page itself is turned instead (see landscape_pdf)
     counted: int = 0
     pages: int | None = None
+    send_as: str = ""           # the format CUPS gets, when it is not the one of the file (pictures go as PDF)
     opts: dict = field(default_factory=dict)
 
 
@@ -213,8 +214,10 @@ def _check_choices(form, queue_info: dict):
 
 
 async def _prepare_document(job: _Job) -> None:
-    """Turn a landscape PDF, count the pages that will really be printed (ranges and copies)."""
-    if job.orientation == "landscape" and not job.mime.startswith("image/"):
+    """Make a PDF of a picture, turn a landscape PDF, count the pages that will really be printed (ranges and copies)."""
+    if job.mime in imagedoc.IMAGE_TYPES:
+        await _picture_to_pdf(job)
+    elif job.orientation == "landscape":
         if job.mime != "application/pdf":
             raise _Refuse(_("Landscape is available for PDF files and images, not for text files"))
         try:
@@ -230,6 +233,18 @@ async def _prepare_document(job: _Job) -> None:
     except ValueError as exc:
         raise _Refuse(str(exc))
     job.pages = job.counted * job.copies if job.counted else None
+
+
+async def _picture_to_pdf(job: _Job) -> None:
+    """The paper and orientation of the form are laid out here, so CUPS is not asked to turn the page again."""
+    media = job.media or job.queue_info.get("media_default", "")
+    try:
+        async with pages_mod.counting_slot():   # decoding a picture takes memory, like counting the pages of a document
+            job.data = await run_in_threadpool(imagedoc.to_pdf, job.data, media, job.orientation)
+    except imagedoc.ImageError as exc:
+        log.warning("web print: could not read the picture %r: %s", job.title, exc)
+        raise _Refuse(_("This image can not be printed (damaged or too large)"))
+    job.send_as, job.ipp_orientation = "application/pdf", ""
 
 
 def _audit_options(form, job: _Job) -> dict:
@@ -270,7 +285,7 @@ def _ipp_request(user: User, job: _Job, perm) -> codec.IppMessage:
     """The Print-Job request for CUPS, with the options of the form and the corrections of the permissions."""
     req = codec.make_request(codec.PRINT_JOB, 1, printer_uri=f"ipp://localhost/printers/{job.queue}",
                              requesting_user_name=settings.cups_user_prefix + user.username,
-                             job_name=job.title, document_format=job.mime)
+                             job_name=job.title, document_format=job.send_as or job.mime)
     job_attrs = []
     if job.copies > 1:
         job_attrs.append(codec.Attr("copies", [codec.Val(codec.TAG_INTEGER, job.copies)]))

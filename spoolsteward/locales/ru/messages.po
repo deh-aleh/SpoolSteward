@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: spoolsteward VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-17 18:19+0100\n"
+"POT-Creation-Date: 2026-11-30 10:36+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: ru\n"
@@ -1281,70 +1281,74 @@ msgstr "%(name)s не отвечает (выключен или отключён
 msgid "Test print sent to %(name)s (%(mode)s)"
 msgstr "Пробная печать отправлена на %(name)s (%(mode)s)"
 
-#: spoolsteward/admin/printing.py:151 spoolsteward/admin/printing.py:160
+#: spoolsteward/admin/printing.py:152 spoolsteward/admin/printing.py:161
 #, python-format
 msgid "The file is larger than %(mb)s MB"
 msgstr "Файл больше %(mb)s МБ"
 
-#: spoolsteward/admin/printing.py:157
+#: spoolsteward/admin/printing.py:158
 msgid "Choose a file to print"
 msgstr "Выберите файл для печати"
 
-#: spoolsteward/admin/printing.py:162
+#: spoolsteward/admin/printing.py:163
 msgid "The file is empty"
 msgstr "Файл пуст"
 
-#: spoolsteward/admin/printing.py:165
+#: spoolsteward/admin/printing.py:166
 msgid "Unsupported file: PDF, JPEG, PNG, GIF or plain text only"
 msgstr "Неподдерживаемый файл: только PDF, JPEG, PNG, GIF или обычный текст"
 
-#: spoolsteward/admin/printing.py:174
+#: spoolsteward/admin/printing.py:175
 #, python-format
 msgid "%(printer)s does not answer (off or unplugged?): choose another one or try again later"
 msgstr "%(printer)s не отвечает (выключен или отключён?): выберите другой принтер или повторите позже"
 
-#: spoolsteward/admin/printing.py:176
+#: spoolsteward/admin/printing.py:177
 msgid "Choose a printer from the list"
 msgstr "Выберите принтер из списка"
 
-#: spoolsteward/admin/printing.py:179
+#: spoolsteward/admin/printing.py:180
 #, python-format
 msgid "Copies must be between 1 and %(max)s"
 msgstr "Количество копий должно быть от 1 до %(max)s"
 
-#: spoolsteward/admin/printing.py:184
+#: spoolsteward/admin/printing.py:185
 #, python-format
 msgid "The comment can be at most %(n)s characters long"
 msgstr "Комментарий может содержать не более %(n)s символов"
 
-#: spoolsteward/admin/printing.py:198
+#: spoolsteward/admin/printing.py:199
 msgid "Paper size not available on this printer"
 msgstr "Этот формат бумаги недоступен на этом принтере"
 
-#: spoolsteward/admin/printing.py:219
+#: spoolsteward/admin/printing.py:222
 msgid "Landscape is available for PDF files and images, not for text files"
 msgstr "Альбомная ориентация доступна для PDF-файлов и изображений, но не для текстовых файлов"
 
-#: spoolsteward/admin/printing.py:224
+#: spoolsteward/admin/printing.py:227
 msgid "This PDF can not be turned to landscape (protected or damaged): choose automatic orientation"
 msgstr "Этот PDF нельзя повернуть в альбомную ориентацию (защищён или повреждён): выберите автоматическую ориентацию"
 
-#: spoolsteward/admin/printing.py:265
+#: spoolsteward/admin/printing.py:246
+msgid "This image can not be printed (damaged or too large)"
+msgstr "Это изображение нельзя напечатать (повреждено или слишком большое)"
+
+#: spoolsteward/admin/printing.py:280
 #, python-format
 msgid "%(reason)s. You can ask for more quota here."
 msgstr "%(reason)s. Здесь можно запросить дополнительную квоту."
 
-#: spoolsteward/admin/printing.py:319
+#: spoolsteward/admin/printing.py:334
 #, python-format
 msgid "Sent to %(printer)s: %(title)s"
 msgstr "Отправлено на %(printer)s: %(title)s"
 
-#: spoolsteward/admin/printing.py:320
+#: spoolsteward/admin/printing.py:335
 #, python-format
 msgid " — %(n)s page(s)"
 msgstr " — страниц: %(n)s"
 
-#: spoolsteward/admin/printing.py:322
+#: spoolsteward/admin/printing.py:337
 msgid "The print server did not accept the file. Try another format (PDF works best)."
 msgstr "Сервер печати не принял файл. Попробуйте другой формат (лучше всего подходит PDF)."
 
@@ -2535,7 +2539,7 @@ msgstr "Участники"
 #: spoolsteward/admin/templates/me.html:21
 #: spoolsteward/admin/templates/report.html:40
 #: spoolsteward/admin/templates/users.html:11
-#: spoolsteward/admin/templates/users.html:18
+#: spoolsteward/admin/templates/users.html:17
 msgid "Prints"
 msgstr "Печати"
 
@@ -2546,7 +2550,7 @@ msgstr "Печати"
 #: spoolsteward/admin/templates/report.html:40
 #: spoolsteward/admin/templates/request_quota.html:16
 #: spoolsteward/admin/templates/users.html:11
-#: spoolsteward/admin/templates/users.html:19
+#: spoolsteward/admin/templates/users.html:18
 msgid "Pages"
 msgstr "Страницы"
 
@@ -4982,7 +4986,7 @@ msgstr "ожидает одобрения"
 msgid "password not set"
 msgstr "пароль не задан"
 
-#: spoolsteward/admin/templates/users.html:20
+#: spoolsteward/admin/templates/users.html:19
 #, python-format
 msgid "%(n)s active"
 msgid_plural "%(n)s active"
@@ -4990,7 +4994,7 @@ msgstr[0] "%(n)s активен"
 msgstr[1] "%(n)s активных"
 msgstr[2] "%(n)s активных"
 
-#: spoolsteward/admin/templates/users.html:25
+#: spoolsteward/admin/templates/users.html:23
 msgid "No users."
 msgstr "Пользователей нет."
 

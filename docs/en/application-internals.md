@@ -86,6 +86,7 @@ equals the default in `config.py`.
 | `permissions.py` | Advanced permissions: `permission_rule` of a group or user, `effective()` (group, then user, field by field; the emergency administrator is exempt), hours (`in_window`), and `decide()`, the pure function that says if a job is allowed, refused or corrected. It also adds the user's active `permission_grant` rows and notifies the end of a temporary permission. |
 | `grants.py` | Quota, group and permission requests, approval (idempotent), direct grants, revocation, expiry of old requests, deletion of ended grants. |
 | `rules.py` | Create/replace/remove limits for a user or group (shared by CLI and portal). |
+| `imagedoc.py` | Turns a picture (JPEG, PNG, GIF) into a one-page PDF before CUPS gets it (see [printing.md](printing.md)). |
 | `pages.py` | Counts pages before printing (PDF, JPEG/PNG/GIF, URF, PostScript, text), parses page ranges, and turns the pages of a PDF to landscape (`landscape_pdf`). |
 | `reconcile.py` | Reconciler loop with CUPS (real pages, canceled jobs, orphan reservations). |
 | `control.py` | Gateway maintenance mode, per-printer block and mDNS hiding, the token for the mdns channel. |

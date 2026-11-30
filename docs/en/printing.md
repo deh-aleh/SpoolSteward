@@ -9,6 +9,12 @@ There are two ways to print: through the **gateway's IPP address** (computers an
 *Print* in the menu (`/me/print`), signed in, no key needed.
 
 - Accepted files: PDF, JPEG, PNG, GIF, plain text — recognised by their **content**. Maximum size `SPOOLSTEWARD_WEB_UPLOAD_MB` (25); copies up to `SPOOLSTEWARD_WEB_MAX_COPIES` (20).
+- **Pictures** (JPEG, PNG, GIF) are turned into a one-page PDF by the gateway, for jobs from the portal and for IPP jobs, so every
+  printer gets a page rendered by CUPS and never the picture file itself: many printers can not read progressive or CMYK JPEG, drop very
+  large ones without an error, or print a JPEG much more slowly. The picture is fitted on the paper of the job (or the printer's default)
+  with a margin of about 4 mm, turned as its EXIF data says, reduced to 300 dpi, colours brought to sRGB, transparency printed white;
+  of an animated GIF the first frame. A damaged picture is refused, and so are PNG and GIF above 80 million pixels and, over IPP,
+  pictures above `SPOOLSTEWARD_PAGE_COUNT_MAX_MB` (32).
 - Options depend on the printer: paper size (those the queue lists), orientation, colour / black and white (if capable), **page range** (`1,5`, `2-4`, `3-`), copies and a **comment** (50 characters) shown under the file name in the audit. Pages counted for the limit are the selected pages × copies; a range beyond the end is refused before any quota is reserved.
 - **Orientation.** *Automatic* follows the file: a PDF whose pages are already wide prints in landscape. *Landscape* on a PDF with portrait pages turns every page 90° and shrinks it to the sheet (the portal does it, because CUPS' PDF filters turn a portrait page upside down on some printers, for example Brother ones). It can not re-flow text the way LibreOffice
   does: for that, set landscape in the program and export the PDF again. Photos are turned by CUPS; plain text can not be turned (the portal says so and prints nothing).

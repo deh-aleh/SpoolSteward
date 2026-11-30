@@ -44,3 +44,6 @@ tests/_out/
 /graphify-out/
 /.graphifyignore
 /.claude/
+
+# open problem notes: local only
+/OPEN-ISSUE.md

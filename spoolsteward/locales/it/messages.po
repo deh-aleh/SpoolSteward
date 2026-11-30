@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: spoolsteward VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-17 18:19+0100\n"
+"POT-Creation-Date: 2026-11-30 10:36+0100\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: it\n"
@@ -1276,70 +1276,74 @@ msgstr "%(name)s non risponde (spenta o scollegata?): niente da stampare"
 msgid "Test print sent to %(name)s (%(mode)s)"
 msgstr "Stampa di prova inviata a %(name)s (%(mode)s)"
 
-#: spoolsteward/admin/printing.py:151 spoolsteward/admin/printing.py:160
+#: spoolsteward/admin/printing.py:152 spoolsteward/admin/printing.py:161
 #, python-format
 msgid "The file is larger than %(mb)s MB"
 msgstr "Il file è più grande di %(mb)s MB"
 
-#: spoolsteward/admin/printing.py:157
+#: spoolsteward/admin/printing.py:158
 msgid "Choose a file to print"
 msgstr "Scegli un file da stampare"
 
-#: spoolsteward/admin/printing.py:162
+#: spoolsteward/admin/printing.py:163
 msgid "The file is empty"
 msgstr "Il file è vuoto"
 
-#: spoolsteward/admin/printing.py:165
+#: spoolsteward/admin/printing.py:166
 msgid "Unsupported file: PDF, JPEG, PNG, GIF or plain text only"
 msgstr "File non supportato: solo PDF, JPEG, PNG, GIF o testo semplice"
 
-#: spoolsteward/admin/printing.py:174
+#: spoolsteward/admin/printing.py:175
 #, python-format
 msgid "%(printer)s does not answer (off or unplugged?): choose another one or try again later"
 msgstr "%(printer)s non risponde (spenta o scollegata?): scegline un'altra o riprova più tardi"
 
-#: spoolsteward/admin/printing.py:176
+#: spoolsteward/admin/printing.py:177
 msgid "Choose a printer from the list"
 msgstr "Scegli una stampante dall'elenco"
 
-#: spoolsteward/admin/printing.py:179
+#: spoolsteward/admin/printing.py:180
 #, python-format
 msgid "Copies must be between 1 and %(max)s"
 msgstr "Le copie devono essere tra 1 e %(max)s"
 
-#: spoolsteward/admin/printing.py:184
+#: spoolsteward/admin/printing.py:185
 #, python-format
 msgid "The comment can be at most %(n)s characters long"
 msgstr "Il commento può avere al massimo %(n)s caratteri"
 
-#: spoolsteward/admin/printing.py:198
+#: spoolsteward/admin/printing.py:199
 msgid "Paper size not available on this printer"
 msgstr "Formato carta non disponibile su questa stampante"
 
-#: spoolsteward/admin/printing.py:219
+#: spoolsteward/admin/printing.py:222
 msgid "Landscape is available for PDF files and images, not for text files"
 msgstr "L'orientamento orizzontale è disponibile per i file PDF e le immagini, non per i file di testo"
 
-#: spoolsteward/admin/printing.py:224
+#: spoolsteward/admin/printing.py:227
 msgid "This PDF can not be turned to landscape (protected or damaged): choose automatic orientation"
 msgstr "Questo PDF non si può mettere in orizzontale (protetto o danneggiato): scegli l'orientamento automatico"
 
-#: spoolsteward/admin/printing.py:265
+#: spoolsteward/admin/printing.py:246
+msgid "This image can not be printed (damaged or too large)"
+msgstr "Questa immagine non si può stampare (danneggiata o troppo grande)"
+
+#: spoolsteward/admin/printing.py:280
 #, python-format
 msgid "%(reason)s. You can ask for more quota here."
 msgstr "%(reason)s. Puoi chiedere più quota qui."
 
-#: spoolsteward/admin/printing.py:319
+#: spoolsteward/admin/printing.py:334
 #, python-format
 msgid "Sent to %(printer)s: %(title)s"
 msgstr "Inviato a %(printer)s: %(title)s"
 
-#: spoolsteward/admin/printing.py:320
+#: spoolsteward/admin/printing.py:335
 #, python-format
 msgid " — %(n)s page(s)"
 msgstr " — %(n)s pagina/e"
 
-#: spoolsteward/admin/printing.py:322
+#: spoolsteward/admin/printing.py:337
 msgid "The print server did not accept the file. Try another format (PDF works best)."
 msgstr "Il server di stampa non ha accettato il file. Prova un altro formato (il PDF funziona meglio)."
 
@@ -2528,7 +2532,7 @@ msgstr "Membri"
 #: spoolsteward/admin/templates/me.html:21
 #: spoolsteward/admin/templates/report.html:40
 #: spoolsteward/admin/templates/users.html:11
-#: spoolsteward/admin/templates/users.html:18
+#: spoolsteward/admin/templates/users.html:17
 msgid "Prints"
 msgstr "Stampe"
 
@@ -2539,7 +2543,7 @@ msgstr "Stampe"
 #: spoolsteward/admin/templates/report.html:40
 #: spoolsteward/admin/templates/request_quota.html:16
 #: spoolsteward/admin/templates/users.html:11
-#: spoolsteward/admin/templates/users.html:19
+#: spoolsteward/admin/templates/users.html:18
 msgid "Pages"
 msgstr "Pagine"
 
@@ -4965,14 +4969,14 @@ msgstr "in attesa di approvazione"
 msgid "password not set"
 msgstr "password non impostata"
 
-#: spoolsteward/admin/templates/users.html:20
+#: spoolsteward/admin/templates/users.html:19
 #, python-format
 msgid "%(n)s active"
 msgid_plural "%(n)s active"
 msgstr[0] "%(n)s attiva"
 msgstr[1] "%(n)s attive"
 
-#: spoolsteward/admin/templates/users.html:25
+#: spoolsteward/admin/templates/users.html:23
 msgid "No users."
 msgstr "Nessun utente."
 

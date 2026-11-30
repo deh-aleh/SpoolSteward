@@ -86,6 +86,7 @@ che ogni valore attivo di `docker/env.example` sia uguale al predefinito di `con
 | `permissions.py` | Permessi avanzati: `permission_rule` di un gruppo o utente, `effective()` (il gruppo, poi l'utente, campo per campo; l'amministratore di emergenza è esente), gli orari (`in_window`) e `decide()`, la funzione pura che dice se un lavoro è consentito, rifiutato o corretto. Aggiunge le righe `permission_grant` attive dell'utente e avvisa quando un permesso temporaneo è finito. |
 | `grants.py` | Richieste di quota, gruppo e permesso, approvazione (idempotente), concessioni dirette, revoca, scadenza delle richieste vecchie, eliminazione delle concessioni finite. |
 | `rules.py` | Crea/sostituisce/rimuove i limiti di un utente o gruppo (condiviso da CLI e portale). |
+| `imagedoc.py` | Trasforma un'immagine (JPEG, PNG, GIF) in un PDF di una pagina prima di darla a CUPS (vedi [stampa.md](stampa.md)). |
 | `pages.py` | Conta le pagine prima di stampare (PDF, JPEG/PNG/GIF, URF, PostScript, testo), interpreta gli intervalli di pagine e ruota in orizzontale le pagine di un PDF (`landscape_pdf`). |
 | `reconcile.py` | Ciclo del riconciliatore con CUPS (pagine reali, job annullati, riserve orfane). |
 | `control.py` | Manutenzione del gateway, blocco per stampante e nascondimento mDNS, token del canale mdns. |

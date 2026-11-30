@@ -27,6 +27,7 @@ dependencies = [
     "zeroconf",
     "pypdf",
     "reportlab",
+    "pillow",
     "cryptography",
     "babel",
     "markdown-it-py",

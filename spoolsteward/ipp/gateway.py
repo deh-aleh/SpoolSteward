@@ -3,6 +3,7 @@
 import base64
 import binascii
 import logging
+import zlib
 from collections.abc import AsyncIterator
 from dataclasses import dataclass
 from urllib.parse import unquote, urlsplit
@@ -15,11 +16,11 @@ from spoolsteward.timeutil import local_tz
 from spoolsteward.auth import keys, service
 from spoolsteward.auth.throttle import IP_FAILS, USER_FAILS, register_failure
 from spoolsteward.config import settings
-from spoolsteward.cups_client import UNKNOWN_CAPS, queue_caps
+from spoolsteward.cups_client import UNKNOWN_CAPS, list_queues, queue_caps
 from spoolsteward.ipp import codec
 from spoolsteward.netutil import client_ip, public_host
 from spoolsteward.ipp.rewrite import advertise_auth, rewrite_uris
-from spoolsteward.policy import audit, control, permissions
+from spoolsteward.policy import audit, control, imagedoc, permissions
 from spoolsteward.db.models import Metric, PrintKey, Resource, User
 from spoolsteward.policy import pages as pages_mod
 from spoolsteward.policy.engine import Decision, check_job, effective_rules
@@ -154,6 +155,7 @@ class _Call:
     printer: str | None = None
     log_id: int | None = None       # the audit row that holds the quota slot (job submissions only)
     pages: int | None = None
+    original_format: str | None = None  # of a picture that was turned into a PDF: what the audit shows
     perm: permissions.PermDecision | None = None
     listing: permissions.Perms | None = None  # the printers a limited person may see in a printer list
 
@@ -169,6 +171,9 @@ async def ipp_proxy(path: str, request: Request) -> Response:
     if mismatch:  # CUPS obeys printer-uri, the audit/quota would follow the HTTP path: refuse the ambiguity
         return _ipp_error(call.msg, codec.STATUS_BAD_REQUEST, "printer-uri does not match the request path")
     refused = await _screen(call, request)
+    if refused is not None:
+        return refused
+    refused = await _prepare_picture(call, request)
     if refused is not None:
         return refused
     refused = await _spend_key(call)
@@ -256,6 +261,141 @@ async def _login(request: Request, creds: tuple[str, str]):
         log.warning("op 0x%04x denied for user=%s", msg.code, identity)
         return _ipp_error(msg, codec.STATUS_FORBIDDEN, "operation not permitted")
     return msg, head_rest, rest, user, key
+
+
+async def _prepare_picture(call: _Call, request: Request) -> Response | None:
+    """`_convert_picture`, giving the quota slot back when the job stops here."""
+    try:
+        refused = await _convert_picture(call, request)
+    except BaseException:
+        # client dropped the upload, task cancelled... Synchronous on purpose: this also runs while being cancelled.
+        if call.log_id is not None:
+            _finalize(call.sm, call.log_id, False, None, "aborted before reaching CUPS")
+        raise
+    if refused is not None and call.log_id is not None:
+        await run_in_threadpool(_finalize, call.sm, call.log_id, False, None, "image refused: damaged or too large")
+    return refused
+
+
+async def _convert_picture(call: _Call, request: Request) -> Response | None:
+    """A document that is a picture goes to CUPS as a PDF (see `policy.imagedoc`). Anything else is left as it is and
+    keeps streaming. A Response = refused."""
+    msg, og = call.msg, call.og
+    if call.user is None or msg.code not in (codec.PRINT_JOB, codec.SEND_DOCUMENT):
+        return None
+    a = og.get("compression")
+    compression = a.first if a else "none"
+    if compression not in ("none", "gzip", "deflate"):
+        return None  # a form the gateway can not look into: CUPS answers it
+    kind = await _picture_kind(call, compression)
+    if kind is None:
+        return None
+    cap = pages_mod.max_count_bytes()
+    async with pages_mod.counting_slot():
+        call.head_rest, call.rest, whole = await _buffer(call.head_rest, call.rest, cap)
+        data = _decompress(call.head_rest, compression, cap + 1) if whole else None
+        if not whole or (data is not None and len(data) > cap):
+            log.warning("picture too large user=%s printer=%s", call.identity, call.printer)
+            return _ipp_error(msg, codec.STATUS_TOO_LARGE, f"image larger than {settings.page_count_max_mb} MB")
+        media, orientation = await _layout(call, request)
+        try:
+            if data is None:
+                raise imagedoc.ImageError("damaged compressed data")
+            pdf = await run_in_threadpool(imagedoc.to_pdf, data, media, orientation)
+        except imagedoc.ImageError as exc:
+            log.warning("unreadable picture user=%s printer=%s: %s", call.identity, call.printer, exc)
+            return _ipp_error(msg, codec.STATUS_FORMAT_ERROR, "this image can not be printed (damaged or too large)")
+    declared = og.get("document-format")
+    call.head_rest, call.rest, call.original_format = pdf, _no_more(), declared.first if declared else kind
+    og.set("document-format", codec.TAG_MIME, "application/pdf")
+    for g in msg.groups:  # the data is no longer compressed, and the page is already laid out the way that was asked
+        if g.tag in (codec.TAG_OPERATION, codec.TAG_JOB):
+            g.attrs = [x for x in g.attrs if x.name not in ("compression", "orientation-requested")]
+    return None
+
+
+async def _picture_kind(call: _Call, compression: str) -> str | None:
+    """The image type the document starts with, if it is one. Reads only the first bytes; they stay in `head_rest`."""
+    buf = call.head_rest
+    while True:
+        start = _decompress(buf, compression, 16)
+        if start is not None and len(start) >= 8:
+            break
+        try:
+            buf += await call.rest.__anext__()
+        except StopAsyncIteration:
+            call.rest = _no_more()
+            break
+        if len(buf) > MAX_HEAD:
+            break
+    call.head_rest = buf
+    kind = pages_mod.sniff(start) if start else None
+    return kind if kind in imagedoc.IMAGE_TYPES else None
+
+
+def _decompress(data: bytes, compression: str, limit: int) -> bytes | None:
+    """At most `limit` bytes of the document as it will be printed. None = a compression that can not be read."""
+    if compression == "none":
+        return data[:limit]
+    wbits = 31 if compression == "gzip" else -15  # "deflate" in IPP is the raw stream (RFC 1951)
+    try:
+        return zlib.decompressobj(wbits).decompress(data, limit)
+    except zlib.error:
+        return None
+
+
+async def _layout(call: _Call, request: Request) -> tuple[str, str]:
+    """The paper and orientation of the job: from this request, from the job made by Create-Job, or the printer's own."""
+    groups = [g for g in call.msg.groups if g.tag in (codec.TAG_JOB, codec.TAG_OPERATION)]
+    media = _media_of(groups)
+    if not media and call.msg.code == codec.SEND_DOCUMENT:
+        media = _media_of(await _job_groups(call, request))
+    if not media:
+        queues = await list_queues(request.app) if call.printer else []
+        media = next((q.get("media_default", "") for q in queues if q["name"].lower() == call.printer.lower()), "")
+    turn = next((a.first for g in groups for a in g.attrs if a.name == "orientation-requested"), None)
+    return media, {3: "portrait", 4: "landscape", 5: "landscape", 6: "portrait"}.get(turn, "")
+
+
+def _media_of(groups: list[codec.Group]) -> str:
+    """The paper as a PWG size name, from `media` or from the size inside `media-col` (hundredths of millimetres)."""
+    for g in groups:
+        a = g.get("media")
+        if a and isinstance(a.first, str):
+            return a.first
+        col = g.get("media-col")
+        size = _member(col.first, "media-size") if col else None
+        x, y = _member(size, "x-dimension"), _member(size, "y-dimension")
+        if isinstance(x, int) and isinstance(y, int):
+            return f"custom_media_{x / 100:.2f}x{y / 100:.2f}mm"
+    return ""
+
+
+def _member(collection, name: str):
+    if not isinstance(collection, list):
+        return None
+    return next((a.first for a in collection if a.name == name), None)
+
+
+async def _job_groups(call: _Call, request: Request) -> list[codec.Group]:
+    """What CUPS holds about the job a Send-Document belongs to ([] if it can not be asked)."""
+    jid = _job_id_from_request(call.og)
+    if jid is None or not call.printer:
+        return []
+    uri = call.og.get("printer-uri")
+    req = codec.make_request(codec.GET_JOB_ATTRIBUTES, 1, printer_uri=uri.first if uri else f"ipp://localhost/{call.path}")
+    req.groups[0].attrs += [
+        codec.Attr("job-id", [codec.Val(codec.TAG_INTEGER, jid)]),
+        codec.Attr("requesting-user-name", [codec.Val(codec.TAG_NAME, settings.cups_user_prefix + call.identity)]),
+        codec.Attr("requested-attributes", [codec.Val(codec.TAG_KEYWORD, n) for n in ("media", "media-col")])]
+    try:
+        resp = await request.app.state.upstream.post("/" + call.path, content=codec.encode(req),
+                                                     headers={"Content-Type": IPP_CT, "Host": "localhost"})
+        out = codec.decode(resp.content)
+    except (httpx.HTTPError, codec.IppError) as exc:
+        log.warning("could not read job %s: %s", jid, exc)
+        return []
+    return [g for g in out.groups if g.tag == codec.TAG_JOB] if out.code < 0x0100 else []
 
 
 async def _screen(call: _Call, request: Request) -> Response | None:
@@ -411,7 +551,7 @@ async def _record(call: _Call, out: codec.IppMessage | None, resp: httpx.Respons
         if jid is not None:
             await run_in_threadpool(
                 _attach, sm, call.user.id, jid, og.get("document-name") and og.get("document-name").first,
-                og.get("document-format") and og.get("document-format").first, call.pages,
+                call.original_format or (og.get("document-format") and og.get("document-format").first), call.pages,
             )
 
 

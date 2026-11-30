@@ -164,8 +164,8 @@ How to update: [installation.md](installation.md).
 |---|---|---|
 | `SPOOLSTEWARD_WEB_UPLOAD_MB` | `25` | Biggest file accepted when printing from the portal (phones). |
 | `SPOOLSTEWARD_WEB_MAX_COPIES` | `20` | Most copies in one job from the portal. |
-| `SPOOLSTEWARD_PAGE_COUNT_AT_ONCE` | `2` | How many documents are read into memory at the same time to count their pages (users with a pages limit); the others wait their turn (1–16). |
-| `SPOOLSTEWARD_PAGE_COUNT_MAX_MB` | `32` | Biggest document read before printing to count its pages. A bigger one is printed and counted afterwards, so the pages limit is soft for that job. Counting needs about 2–3 times the size of the file in memory, for each document counted at the same time. |
+| `SPOOLSTEWARD_PAGE_COUNT_AT_ONCE` | `2` | How many documents are read into memory at the same time to count their pages (users with a pages limit); the others wait their turn (1–16). Also applies to pictures turned into PDF files before printing. |
+| `SPOOLSTEWARD_PAGE_COUNT_MAX_MB` | `32` | Biggest document read before printing to count its pages. A bigger one is printed and counted afterwards, so the pages limit is soft for that job. Counting needs about 2–3 times the size of the file in memory, for each document counted at the same time. A picture sent over IPP that is bigger than this is refused. |
 | `SPOOLSTEWARD_MAX_REQUEST_MB` | `200` | An IPP job (document included) bigger than this is refused. A reverse proxy in front must allow at least as much. |
 | `SPOOLSTEWARD_RECONCILE_INTERVAL` | `30` | Seconds between the comparisons of the gateway's jobs with CUPS (how quotas and real page counts are corrected). |
 | `SPOOLSTEWARD_SCAN_URL` | the image sets `http://ipp-usb:60000` | eSCL scanners. They are found by themselves; write this only to **add** some that are not, as `name=address` separated by commas: `http://ipp-usb:60000,office=https://192.168.1.50:443`. `none` = scanning is off. |

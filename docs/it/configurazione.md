@@ -164,8 +164,8 @@ Come aggiornare: [installazione.md](installazione.md).
 |---|---|---|
 | `SPOOLSTEWARD_WEB_UPLOAD_MB` | `25` | File più grande accettato stampando dal portale (telefoni). |
 | `SPOOLSTEWARD_WEB_MAX_COPIES` | `20` | Massimo di copie in un lavoro dal portale. |
-| `SPOOLSTEWARD_PAGE_COUNT_AT_ONCE` | `2` | Quanti documenti vengono letti in memoria nello stesso momento per contarne le pagine (utenti con un limite di pagine); gli altri aspettano il proprio turno (1–16). |
-| `SPOOLSTEWARD_PAGE_COUNT_MAX_MB` | `32` | Documento più grande letto prima di stampare per contarne le pagine. Uno più grande viene stampato e contato dopo, quindi il limite pagine è morbido per quel lavoro. Contare richiede in memoria circa 2–3 volte la dimensione del file, per ogni documento contato nello stesso momento. |
+| `SPOOLSTEWARD_PAGE_COUNT_AT_ONCE` | `2` | Quanti documenti vengono letti in memoria nello stesso momento per contarne le pagine (utenti con un limite di pagine); gli altri aspettano il proprio turno (1–16). Vale anche per le immagini convertite in PDF prima di stampare. |
+| `SPOOLSTEWARD_PAGE_COUNT_MAX_MB` | `32` | Documento più grande letto prima di stampare per contarne le pagine. Uno più grande viene stampato e contato dopo, quindi il limite pagine è morbido per quel lavoro. Contare richiede in memoria circa 2–3 volte la dimensione del file, per ogni documento contato nello stesso momento. Un'immagine inviata via IPP più grande di così è rifiutata. |
 | `SPOOLSTEWARD_MAX_REQUEST_MB` | `200` | Un lavoro IPP (documento compreso) più grande viene rifiutato. Un reverse proxy davanti deve permetterne almeno altrettanto. |
 | `SPOOLSTEWARD_RECONCILE_INTERVAL` | `30` | Secondi tra i confronti dei lavori del gateway con CUPS (così si correggono quote e pagine reali). |
 | `SPOOLSTEWARD_SCAN_URL` | l'immagine imposta `http://ipp-usb:60000` | Scanner eSCL. Si trovano da soli; scrivila solo per **aggiungerne** altri, come `nome=indirizzo` separati da virgole: `http://ipp-usb:60000,ufficio=https://192.168.1.50:443`. `none` = la scansione è spenta. |

@@ -8,6 +8,7 @@ from pypdf import PdfReader
 from sqlalchemy import select
 
 from spoolsteward.db.models import Group, JobKind, JobLog, JobState, User
+from spoolsteward.timeutil import local_tz
 from tests.conftest import make_user, portal_login
 
 GOOD = "correct horse battery"
@@ -105,10 +106,10 @@ def test_ready_made_periods():
 
 
 async def test_a_period_button_fills_the_dates_and_wins_over_typed_ones(rep):
-    today = datetime.now(UTC).date()
+    today = datetime.now(local_tz()).date()                             # the page works in the installation's time zone
     page = (await rep.get("/admin/report", params={"period": "today", "start": "2001-01-01", "end": "2001-01-02"})).text
     assert f'name="start" value="{today.isoformat()}"' in page and f'name="end" value="{today.isoformat()}"' in page
-    assert 'value="today" aria-pressed="true"' in page and 'value="year" aria-pressed="false"' in page
+    assert 'value="today" aria-pressed="true"' in page and 'value="last7" aria-pressed="false"' in page   # not "year": on 1 January it is today
     assert (await rep.get("/admin/report", params={"period": "nonsense"})).status_code == 200   # unknown name: ignored
     # no native calendar: plain text boxes (the browser's own picker is not themed and speaks the system's language)
     assert 'type="date"' not in page and 'name="start"' in page

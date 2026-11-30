@@ -12,6 +12,7 @@ from spoolsteward.db.models import Base
 from spoolsteward.ipp import codec as c
 from spoolsteward.main import app
 from tests.conftest import CUPS_TEST_URL, requires_cups
+from tests.pictures import picture
 
 pytestmark = requires_cups
 
@@ -483,3 +484,18 @@ def test_page_counter_knows_the_common_formats():
     assert count_pages(b"line\n" * 130, "text/plain") == 3
     assert count_pages(b"%PDF-1.4 damaged", "application/pdf") is None               # unreadable: soft limit applies
     assert count_pages(b"\x00\x01binary", "application/octet-stream") is None
+
+
+async def test_pictures_are_accepted_by_cups_as_pdf_by_both_ways_of_sending(client):
+    uri = "ipp://gw.test:8631/printers/virtual"
+    req = c.make_request(c.PRINT_JOB, 1, printer_uri=uri, job_name="photo.jpg", document_format="image/jpeg")
+    req.data = picture(progressive=True)
+    assert c.decode((await post(client, req)).content).code < 0x0100
+    cj = c.make_request(c.CREATE_JOB, 2, printer_uri=uri)
+    cj.groups.append(c.Group(c.TAG_JOB, [c.Attr("media", [c.Val(c.TAG_KEYWORD, "iso_a4_210x297mm")])]))
+    job_id = c.decode((await post(client, cj)).content).get(c.TAG_JOB, "job-id")
+    sd = c.make_request(c.SEND_DOCUMENT, 3, printer_uri=uri, document_format="image/png")
+    sd.group(c.TAG_OPERATION).attrs += [c.Attr("job-id", [c.Val(c.TAG_INTEGER, job_id)]),
+                                        c.Attr("last-document", [c.Val(c.TAG_BOOLEAN, True)])]
+    sd.data = picture("PNG")
+    assert c.decode((await post(client, sd)).content).code < 0x0100

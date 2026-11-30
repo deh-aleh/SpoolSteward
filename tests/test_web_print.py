@@ -11,13 +11,14 @@ from spoolsteward.config import settings
 from spoolsteward.db.models import JobLog, Metric, Period, SubjectType, User
 from spoolsteward.policy.rules import set_limit
 from tests.conftest import CUPS_TEST_URL, csrf_of_page, make_user, portal_login, requires_cups
+from tests.pictures import picture
 
 GOOD = "correct horse battery"
 PDF = (b"%PDF-1.4\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj\n2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n"
        b"3 0 obj<</Type/Page/Parent 2 0 R/MediaBox[0 0 200 200]>>endobj\n"
        b"trailer<</Root 1 0 R/Size 4>>\n%%EOF\n")
-PNG = b"\x89PNG\r\n\x1a\n" + b"\x00" * 40
-JPG = b"\xff\xd8\xff\xe0" + b"\x00" * 40
+PNG = picture("PNG")
+JPG = picture("JPEG")
 
 
 # ---------------------------------------------------------------- what the file really is
@@ -302,10 +303,12 @@ async def test_landscape_pdf_pages_already_landscape_are_left_alone_and_other_fi
                         files={"file": ("a.pdf", pdf_of(842, 595, 1), "application/pdf")})
     sent = PdfReader(io.BytesIO(recorded.seen[-1].data))
     assert b" cm" not in sent.pages[0].get_contents().get_data()                  # nothing turned: the page is already wide
-    # an image keeps asking CUPS (its filter turns images correctly)
+    # an image is laid out on a wide page by the gateway itself: CUPS is not asked to turn it a second time
     await recorded.post("/me/print", data={"queue": "virtual", "copies": "1", "csrf_token": recorded.token, "orientation": "landscape"},
-                        files={"file": ("p.png", PNG, "image/png")})
-    assert int(job_attr(recorded.seen[-1], "orientation-requested").first) == 4
+                        files={"file": ("p.png", picture("PNG", (60, 90)), "image/png")})
+    assert job_attr(recorded.seen[-1], "orientation-requested") is None
+    box = PdfReader(io.BytesIO(recorded.seen[-1].data)).pages[0].mediabox
+    assert box.width > box.height
     # text can not be turned: refused before anything is reserved
     n = len(recorded.seen)
     r = await recorded.post("/me/print", data={"queue": "virtual", "copies": "1", "csrf_token": recorded.token, "orientation": "landscape"},
@@ -315,6 +318,32 @@ async def test_landscape_pdf_pages_already_landscape_are_left_alone_and_other_fi
     await recorded.post("/me/print", data={"queue": "virtual", "copies": "1", "csrf_token": recorded.token, "orientation": "portrait"},
                         files={"file": ("a.pdf", pdf_of(595, 842, 1), "application/pdf")})
     assert int(job_attr(recorded.seen[-1], "orientation-requested").first) == 3
+
+
+@pytest.mark.parametrize("kind,name", [("JPEG", "photo.jpg"), ("PNG", "drawing.png"), ("GIF", "anim.gif")])
+async def test_pictures_reach_cups_as_pdf_and_the_audit_keeps_their_format(recorded, kind, name):
+    import io
+
+    from pypdf import PdfReader
+
+    from spoolsteward.ipp import codec
+
+    r = await recorded.post("/me/print", data={"queue": "virtual", "copies": "2", "csrf_token": recorded.token},
+                            files={"file": (name, picture(kind), "application/octet-stream")})
+    assert r.status_code == 303
+    [msg] = recorded.seen
+    assert msg.get(codec.TAG_OPERATION, "document-format") == "application/pdf"
+    assert msg.get(codec.TAG_OPERATION, "job-name") == name
+    assert len(PdfReader(io.BytesIO(msg.data)).pages) == 1
+    [opts] = rows_options(recorded)
+    assert opts["document_format"] == f"image/{kind.lower()}" and opts["pages_counted"] == 2
+
+
+async def test_a_damaged_picture_is_refused_before_anything_is_reserved(recorded):
+    r = await recorded.post("/me/print", data={"queue": "virtual", "copies": "1", "csrf_token": recorded.token},
+                            files={"file": ("broken.jpg", b"\xff\xd8\xff\xe0" + b"\x00" * 40, "image/jpeg")})
+    assert r.status_code == 303 and recorded.seen == [] and rows_options(recorded) == []
+    assert "This image can not be printed" in await last_message(recorded)
 
 
 def test_landscape_pdf_refuses_what_it_cannot_change():
